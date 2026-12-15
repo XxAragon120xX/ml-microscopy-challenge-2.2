@@ -33,6 +33,8 @@ sic3 = heavy[(heavy.site == 'SiC3') & (heavy.zone != 'excluded')]
 | Crystal check | a C atom passes if it sits in three closed 6-rings and all its first and second neighbours do too | `analyse_frame` |
 | Frame limits | frames 1–6 `whole`, 7–32 `patch` (only atoms that pass), 33–50 `excluded` | `frame_zone` |
 | Sites | `cluster` (≥3 linked heavy atoms), `pair`, else by carbon neighbours: `SiC3` (3), `SiC4` (4), `edge` (≤2), `other` (≥5) | `classify_site` |
+| Overlaps | a C closer than 1.30 Å to a heavy atom is a duplicate or overlapping detection: `overlap = True` (252 of 970 sightings) | `build_tables` |
+| Strict sites | `site_strict = 'SiC3'` only if no overlap and all 3 C at 1.35–1.95 Å; `'SiC4'` if all 4 C at 1.65–2.10 Å; otherwise `'SiC3?'` / `'SiC4?'` | `strict_site` |
 | Tracking | frame-to-frame mutual nearest neighbour within 0.75 Å | `_track` |
 | Anchors | same track, same number of C neighbours, ≤0.6 Å move between frames, ≥3 consecutive frames; `anchor_confirmed` from the 3rd frame on | `_anchors` |
 
@@ -61,10 +63,12 @@ All thresholds are fields of `QCParams`.
 | Anchors (sightings) | **28 (88)** | **36 (134)** |
 | Anchors with 3 C, mean projected distance | 14, 1.63 Å | 21, 1.63 Å |
 | Anchors with 2 C | 8, 1.68 Å | 15, 1.69 Å |
-| SiC3 sightings, frames 1–32 | median 1.575 Å, mean 1.589 ± 0.008 Å (n = 188) | 1.594 ± 0.007 Å (261 sites, all frames) |
+| SiC3 sightings, frames 1–32, all | median 1.575 Å, mean 1.589 ± 0.008 Å (n = 188) | |
+| **SiC3 strict, frames 1–32** | **median 1.593 Å, mean 1.603 ± 0.009 Å (n = 103)** | 1.594 ± 0.007 Å (261 sites); 1.61 Å strict |
+| **SiC4 strict, frames 1–32** | **median 1.864 Å (n = 4)** | 1.85 ± 0.05 Å (8 sightings) |
 
-**SiC3 vs MACE-MP-0:** the projected Si–C for a buckled Si in a 5×5 cell is 1.581 Å; the data give 1.575 Å
-(median) and 1.589 ± 0.008 Å (mean). A planar Si would give 1.674 Å and the 3-D bond is 1.805 Å, so the image is
+**SiC3 vs MACE-MP-0:** the projected Si–C for a buckled Si in a 5×5 cell is 1.581 Å; strict SiC3 sites give
+1.593 Å (median, n = 103). A planar Si would give 1.674 Å and the 3-D bond is 1.805 Å, so the image is
 consistent with a buckled substitutional site. The QE check of the buckling height is pending.
 
 ### Known differences to resolve with Elena
@@ -74,5 +78,8 @@ consistent with a buckled substitutional site. The QE check of the buckling heig
 - Crystal-pass counts are 4–20% higher here (different bond or ring rules at hole edges).
 - The **89% / 58% / 39%** in her report use a denominator of "carbon away from holes and contamination" from an image
   mask; this loader only reports pass counts and the fraction over all listed C.
-- `SiC4` sightings here have a median of 1.63 Å, against her 1.85 Å from 8 strict sightings: a 4th C neighbour
-  inside 2.15 Å is often a damaged-area atom. Treat `SiC4` as unreliable until the rule is tightened.
+- Plain `SiC4` (median 1.63 Å) is contaminated by overlapping detections; use `site_strict == 'SiC4'` (1.864 Å,
+  n = 4, against her 1.85 Å). The strict windows select by distance, so they can bias the median toward the
+  window centre: quote both numbers.
+- 252 of 970 sightings have a C within 1.30 Å of the heavy atom. Worth checking with Elena whether these are
+  double detections in the organizers' list.

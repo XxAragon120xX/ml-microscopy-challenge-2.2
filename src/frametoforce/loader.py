@@ -36,6 +36,9 @@ class QCParams:
     anchor_move_A: float = 0.60  # max displacement between consecutive frames for "same place"
     anchor_coord: str = 'n_C'    # 'n_C' (carbon neighbours) or 'total' (carbon + heavy) must stay constant
     anchor_min_frames: int = 3
+    min_HC_A: float = 1.30       # a C closer than this to a heavy atom is a duplicate/overlap detection
+    strict_SiC3_A: tuple = (1.35, 1.95)  # all 3 C distances inside this window -> site_strict = 'SiC3'
+    strict_SiC4_A: tuple = (1.65, 2.10)  # all 4 C distances inside this window -> site_strict = 'SiC4'
     whole_frames: tuple = (1, 6)   # inclusive
     patch_frames: tuple = (7, 32)  # inclusive; frames after this are not pooled
 
@@ -168,6 +171,16 @@ def classify_site(n_C: int, cluster_size: int) -> str:
     return {3: 'SiC3', 4: 'SiC4'}.get(n_C, 'edge' if n_C <= 2 else 'other')
 
 
+def strict_site(site: str, dC: list, p: QCParams) -> str:
+    """'SiC3' / 'SiC4' only when no C overlaps and all C distances sit in the expected window;
+    otherwise the plain site with a '?' (e.g. 'SiC4?')."""
+    win = {'SiC3': p.strict_SiC3_A, 'SiC4': p.strict_SiC4_A}.get(site)
+    if win is None:
+        return site
+    ok = len(dC) > 0 and dC[0] >= p.min_HC_A and all(win[0] <= d <= win[1] for d in dC)
+    return site if ok else site + '?'
+
+
 def _track(heavy: pd.DataFrame, p: QCParams) -> pd.DataFrame:
     """Frame-to-frame tracking by mutual nearest neighbour within anchor_move_A."""
     heavy = heavy.sort_values(['frame', 'idx']).copy()
@@ -256,6 +269,9 @@ def build_tables(path: str, p: QCParams | None = None):
                           site=classify_site(len(nbC), csize[i]),
                           dHC_mean_A=float(np.mean(dC)) if dC else np.nan,
                           dHC_A=';'.join(f'{x:.4f}' for x in dC),
+                          dHC_min_A=dC[0] if dC else np.nan,
+                          overlap=bool(dC) and dC[0] < p.min_HC_A,
+                          site_strict=strict_site(classify_site(len(nbC), csize[i]), dC, p),
                           nbrs_crystal_pass=bool(nbC) and bool(atoms.crystal_pass[nbC].all()),
                           zone=frame_zone(f, p)))
         A.append(atoms)
@@ -272,7 +288,7 @@ def build_tables(path: str, p: QCParams | None = None):
     atoms['use_lattice'] = (atoms.cls == 0) & atoms.crystal_pass & (atoms.zone != 'excluded')
     zone_b = bonds.frame.map(lambda f: frame_zone(f, p))
     bonds['use_geometry'] = (bonds.type == 'C-C') & bonds.both_pass & (zone_b != 'excluded')
-    heavy['use_geometry'] = heavy.is_anchor & (heavy.zone != 'excluded')
+    heavy['use_geometry'] = heavy.is_anchor & (heavy.zone != 'excluded') & ~heavy.overlap
 
     # frame summary. "interior" C = 3 bonded neighbours (a proxy for "away from holes")
     C = atoms[atoms.cls == 0]

@@ -53,10 +53,16 @@ def summarize(atoms, heavy, bonds, frames, p):
         by_site[site] = dict(all_sightings=_stats(g.dHC_mean_A),
                              anchors_per_anchor=_stats(g[g.is_anchor].groupby('anchor_id').dHC_mean_A.mean()))
     out['heavyC_proj_A_by_site_frames_1_32'] = by_site
+    strict = {}
+    for site, g in use[~use.overlap].groupby('site_strict'):
+        strict[site] = dict(all_sightings=_stats(g.dHC_mean_A),
+                            anchors_per_anchor=_stats(g[g.is_anchor].groupby('anchor_id').dHC_mean_A.mean()))
+    out['heavyC_proj_A_by_strict_site_frames_1_32'] = strict
+    out['heavy']['overlap_sightings'] = int(heavy.overlap.sum())
     # anchors by number of C neighbours, all frames (as in Elena's Report 2)
     an = heavy[heavy.is_anchor].groupby('anchor_id').agg(n_C=('n_C', 'first'), d=('dHC_mean_A', 'mean'))
     out['anchors_by_nC_all_frames'] = {int(k): _stats(g.d) for k, g in an.groupby('n_C')}
-    s3 = by_site.get('SiC3', {}).get('all_sightings', {})
+    s3 = strict.get('SiC3', {}).get('all_sightings', {})
     if s3.get('n'):
         out['SiC3_vs_MACE'] = dict(data_median_A=s3['median'], MACE_proj_A=MACE_SIC3_PROJ_A,
                                    diff_A=round(s3['median'] - MACE_SIC3_PROJ_A, 4),
@@ -97,7 +103,7 @@ def main():
     s = summarize(atoms, heavy, bonds, frames, p)
     json.dump(s, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1)
     plot_maps(a.coord, os.path.join(a.out, 'qc_map_frames.png'), p)
-    print(json.dumps({k: s[k] for k in ('CC_bond_A_qc', 'crystal_pass_counts', 'heavy', 'anchors_by_nC_all_frames',
+    print(json.dumps({k: s[k] for k in ('heavyC_proj_A_by_strict_site_frames_1_32', 'CC_bond_A_qc', 'crystal_pass_counts', 'heavy', 'anchors_by_nC_all_frames',
                                           'SiC3_vs_MACE') if k in s}, indent=1))
 
 
