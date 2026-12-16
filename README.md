@@ -17,17 +17,19 @@ The organizers give a 50-frame STEM movie of Si-doped graphene with the position
 | STEM movie, strict SiC₃ sites (n = 103 sightings, 71 tracks; median, 95 % CI 1.569–1.617 Å) | **1.593 Å** | — | — |
 | STEM movie, anchor sites >5 Å from defects (n = 5) | 1.598 Å | — | — |
 | DFT, Quantum ESPRESSO (PBE, 4×4) | **1.598 Å** | 1.758 Å | 0.73 Å |
-| DFT, GPAW (PBE, 4×4) | **1.597 Å** | 1.766 Å | 0.755 Å |
+| DFT, GPAW (PBE, 4×4)¹ | **1.597 Å** | 1.766 Å | 0.755 Å |
 | MACE-MP-0 (universal ML potential) | 1.581 Å | 1.805 Å | 0.87 Å |
 | Published PBE (arXiv 1704.08019) | 1.63 Å | 1.762 Å | 0.67 Å |
 
-Δz is the height of the Si above its three bonded C, not above the far graphene plane. The projection uses Δz: d_proj = √(r_3D² − Δz²). The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry only. Well depth and stiffness come from DFT, phonons and EELS (point 2). It only agrees because the Si **buckles out of the plane**. A flat Si would project to 1.67 Å, and the full 3D bond to 1.76–1.80 Å. Any interaction law fitted to the 2D distances in the movie has to account for this projection.
+Δz is the height of the Si above its three bonded C, not above the far graphene plane. The projection uses Δz: d_proj = √(r_3D² − Δz²). ¹ Same settings as QE (a = 2.467 Å, 16 Å cell height, forces < 0.0257 eV/Å), except Marzari–Vanderbilt smearing 0.01 Ry instead of 0.02 Ry. The projected distance agrees to 0.001 Å, so no rerun was needed.
+
+The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry only. Well depth and stiffness come from DFT, phonons and EELS (point 2). It only agrees because the Si **buckles out of the plane**. A flat Si would project to 1.67 Å, and the full 3D bond to 1.76–1.80 Å. Any interaction law fitted to the 2D distances in the movie has to account for this projection.
 
 **2. The Si–C well is stiff and anharmonic.** DFT scan of the Si moving in the plane toward one C neighbour (QE, frozen lattice, 7 points from −0.24 to +0.24 Å):
 
 - curvature k = 38.3 eV/Å², i.e. ħω = 75.5 meV for the Si vibrating alone (an upper bound, because the neighbours are frozen)
 - asymmetric well: at 0.24 Å the energy rises 1.33 eV toward the C but only 0.92 eV away from it. The repulsion is steeper than the pull, so a harmonic U(r) is not enough.
-- reference: vibrational EELS measures ~55 meV for this mode (Hage et al., *Science* 2020). Letting the neighbours move lowers our value toward it (MACE: 56.6 meV for the Si alone, 48.9 meV with its 3 C neighbours moving). **TODO:** GPAW phonons for the same 13-atom fragment as Hage (Si + 12 C).
+- reference: vibrational EELS measures ~55 meV for this mode (Hage et al., *Science* 2020). Letting the neighbours move brings it down to the measured value. **GPAW finite-difference phonons for the same 13-atom fragment as Hage (Si + 12 C, 78 displaced calculations) give 52.4 meV**, against 52 meV for Hage's fragment and ~55 meV from EELS and full phonons. MACE-MP-0 shows the same trend: 56.6 meV for the Si alone, 48.9 meV with its 3 C neighbours moving.
 
 **3. Data quality matters more than model choice.** Our loader (`frametoforce`) keeps only the parts of the movie that are still crystal:
 
@@ -38,7 +40,7 @@ The organizers give a 50-frame STEM movie of Si-doped graphene with the position
 
 C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 
-**4. Machine-learned potential.** **TODO (Juan Pablo):** NequIP ensemble (3 seeds) trained on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom, each relaxed plus 20 rattled snapshots, plus 78 phonon displacements of SiC₃. Validation targets: projected Si–C 1.597 Å, Δz 0.755 Å, in-plane mode ~52–55 meV.
+**4. Machine-learned potential.** **TODO (Juan Pablo):** NequIP ensemble (3 seeds) trained on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom, each relaxed plus 20 rattled snapshots, plus 78 phonon displacements of SiC₃. Validation targets: projected Si–C 1.597 Å, Δz 0.755 Å, in-plane mode ~52–55 meV, and the QE scan (`src/validation/nequip_vs_qe.py`). **TODO:** test errors (including rattles only) and the QE comparison.
 
 **5. The interaction curve.** **TODO:** the final U(r) for Si–C at the SiC₃ site, with its parameters and the checks above.
 
@@ -50,8 +52,8 @@ C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 | `src/validation/` | MACE-MP-0 reference: relaxation, Si–C and C–C scans, in-plane stiffness, comparison with the movie (`run_mace.py`, `scan_relaxed.py`, `data_nn.py`, `fig.py`, `compare_qe.py`). |
 | `src/validation/qe/` | Quantum ESPRESSO reference: converged SiC₃ relaxation and the in-plane vibration scan, with settings and results. |
 | `notebooks/literature_batch_extraction.ipynb` | Extracts Si–C numbers from 85 papers with the Claude Batch API: one row per configuration, with the location of each number in the paper. |
-| branch `gpaw-ameyo` → **TODO merge** | GPAW relaxation and rattle workflow for the five structures (training data). |
-| branch `gpaw-phonon` → **TODO merge** | GPAW local phonons of the Si (Si + 12 C, finite differences). |
+| `gpaw/` | GPAW (PBE) workflow (Ameyo): relaxation + 20 rattled snapshots for the five structures (pristine, SiC₃, SiC₄, Si pair, Si adatom), exported as training data for the MLIP; `phonon.py`: local phonons of the Si (Si + 12 C, finite differences). Run on Juan Pablo's cluster. |
+| `src/validation/nequip_vs_qe.py` | Out-of-sample test of the NequIP potential against the QE reference (a different DFT code, never used in training): in-plane scan, relaxed geometry, forces. |
 | **TODO** | NequIP configs, dataset and trained models. |
 | `docs/validation_hanan/` | Model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016) and the literature summary. |
 
