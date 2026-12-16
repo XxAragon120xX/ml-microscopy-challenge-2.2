@@ -1,0 +1,9 @@
+method,d_proj_A
+STEM strict SiC3,1.593
+STEM anchors mean,1.632
+STEM anchors median,1.618
+STEM clean >5A,1.598
+QE PBE,1.598
+GPAW PBE,1.597
+MACE-MP-0,1.581
+Morse projected,1.5898348970883736
