@@ -75,7 +75,7 @@ QE: see `src/validation/qe/README.md`. Use QE 7.5 from conda-forge. The Ubuntu p
 
 ## Calibration and caveats
 
-- **Pixel size: 0.157 Å/px.** It comes from the median C–C distance in the movie (9.06 px = 1.42 Å) and matches an 8.0 nm field of view over 512 px. The paper states 16 nm. We asked the organizers and are waiting for an answer. Because the scale comes from C–C, the C–C check is circular. The ratio of projected Si–C to C–C (1.593 / 1.422 = 1.12) does not depend on the scale, and DFT gives the same ratio.
+- **Pixel size: 0.157 Å/px (0.0157 nm/px), ~8 nm field of view.** We derived it from the median C–C distance in the movie (9.06 px = 1.42 Å). The Challenge 2.2 lead (A. Raghavan) confirmed it as the consistent calibration for the 512 × 512 `3DStack13-1` files. The 16 nm in the paper refers to the wider dataset, not this stack. Whether these files are a crop of a larger scan is not confirmed. Because the scale comes from C–C, the C–C check is circular. The ratio of projected Si–C to C–C (1.593 / 1.422 = 1.12) does not depend on the scale, and DFT gives the same ratio.
 - **Identity of the bright atoms.** The movie labels them "Si", which is consistent with the source paper, but it cannot be checked from the images alone. In the analysis we call them heavy atoms.
 - **Beam-driven motion.** Positions over time reflect beam damage, not thermal equilibrium. We use the movie for geometry (distances), not for energies.
 
