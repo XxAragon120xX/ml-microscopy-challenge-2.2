@@ -14,7 +14,7 @@ The organizers give a 50-frame STEM movie of Si-doped graphene with the position
 
 | Source | Projected Si–C | Si–C (3D) | Si height above its 3 C (Δz) |
 |---|---|---|---|
-| STEM movie, strict SiC₃ sites (n = 103) | **1.593 Å** | — | — |
+| STEM movie, strict SiC₃ sites (n = 103 sightings, 71 tracks; median, 95 % CI 1.569–1.617 Å) | **1.593 Å** | — | — |
 | STEM movie, anchor sites >5 Å from defects (n = 5) | 1.598 Å | — | — |
 | DFT, Quantum ESPRESSO (PBE, 4×4) | **1.598 Å** | 1.758 Å | 0.73 Å |
 | DFT, GPAW (PBE, 4×4) | **1.597 Å** | 1.766 Å | 0.755 Å |

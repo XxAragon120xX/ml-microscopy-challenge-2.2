@@ -1,0 +1,9 @@
+method,d_proj_A,err_A,n_note
+STEM strict SiC3,1.593,0.01,n=103
+STEM anchors mean,1.632,0.035,21 sightings / 16 sites; 95% CI 1.60–1.67
+STEM anchors median,1.618,0.0,16 distinct sites
+STEM clean >5A,1.598,0.02,n=5
+QE PBE,1.598,0.0,converged Report 4 reference
+GPAW PBE,1.597,0.0,cross-check
+MACE-MP-0,1.581,0.0,MLIP
+Morse projected,1.5898348970883736,0.0,illustrative; Δz=0.755 Å
