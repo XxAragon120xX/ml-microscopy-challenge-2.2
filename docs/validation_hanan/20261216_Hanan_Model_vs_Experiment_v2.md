@@ -36,7 +36,7 @@ where $\Delta {z}_{neighbour}$ is the vertical difference between Si and its thr
 | Observable | Frequency | Effective k (eV/Å²) | Note |  
 |---|---|---|---|  
 | EELS, isolated Si in-plane vibration (Hage 2020) | **55 meV** | **~20** | Experimental reference |  
-| QE/GPAW frozen-lattice scan | **75.6 meV** | **~38** | Upper bound: C neighbours frozen |  
+| QE frozen-lattice scan (7-point fit) | **75.5 meV** | **38.3** | Upper bound: C neighbours frozen. QE only; GPAW phonons (Juan Pablo, Si + 12 C) still running |  
 | MACE-MP-0 frozen lattice | **57.8 meV** | **~22.5** | MACE is softer than frozen DFT |  
 | Morse with D=2.5 eV, a≈1.7 Å⁻¹ | **~46.5 meV** (for 28 amu Si against fixed neighbours) | **14.5** | Illustrative shape only; not used as measured stiffness |
 
