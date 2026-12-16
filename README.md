@@ -15,12 +15,13 @@ The organizers give a 50-frame STEM movie of Si-doped graphene with the position
 | Source | Projected Si–C | Si–C (3D) | Si height above its 3 C (Δz) |
 |---|---|---|---|
 | STEM movie, strict SiC₃ sites (n = 103) | **1.593 Å** | — | — |
+| STEM movie, anchor sites >5 Å from defects (n = 5) | 1.598 Å | — | — |
 | DFT, Quantum ESPRESSO (PBE, 4×4) | **1.598 Å** | 1.758 Å | 0.73 Å |
 | DFT, GPAW (PBE, 4×4) | **1.597 Å** | 1.766 Å | 0.755 Å |
 | MACE-MP-0 (universal ML potential) | 1.581 Å | 1.805 Å | 0.87 Å |
 | Published PBE (arXiv 1704.08019) | 1.63 Å | 1.762 Å | 0.67 Å |
 
-The movie agrees with DFT to within 0.005 Å. It only agrees because the Si **buckles out of the plane**. A flat Si would project to 1.67 Å, and the full 3D bond to 1.76–1.80 Å. Any interaction law fitted to the 2D distances in the movie has to account for this projection.
+Δz is the height of the Si above its three bonded C, not above the far graphene plane. The projection uses Δz: d_proj = √(r_3D² − Δz²). The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry only. Well depth and stiffness come from DFT, phonons and EELS (point 2). It only agrees because the Si **buckles out of the plane**. A flat Si would project to 1.67 Å, and the full 3D bond to 1.76–1.80 Å. Any interaction law fitted to the 2D distances in the movie has to account for this projection.
 
 **2. The Si–C well is stiff and anharmonic.** DFT scan of the Si moving in the plane toward one C neighbour (QE, frozen lattice, 7 points from −0.24 to +0.24 Å):
 
@@ -52,7 +53,7 @@ C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 | branch `gpaw-ameyo` → **TODO merge** | GPAW relaxation and rattle workflow for the five structures (training data). |
 | branch `gpaw-phonon` → **TODO merge** | GPAW local phonons of the Si (Si + 12 C, finite differences). |
 | **TODO** | NequIP configs, dataset and trained models. |
-| **TODO** | Hanan's validation notebooks (Morse projection, anchor sites). |
+| `docs/validation_hanan/` | Model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016) and the literature summary. |
 
 ## Reproduce
 
