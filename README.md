@@ -27,9 +27,9 @@ The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry 
 
 **2. The Si–C well is stiff and anharmonic.** DFT scan of the Si moving in the plane toward one C neighbour (QE, frozen lattice, 7 points from −0.24 to +0.24 Å):
 
-- curvature k = 38.3 eV/Å², i.e. ħω = 75.5 meV for the Si vibrating alone (an upper bound, because the neighbours are frozen)
-- asymmetric well: at 0.24 Å the energy rises 1.33 eV toward the C but only 0.92 eV away from it. The repulsion is steeper than the pull, so a harmonic U(r) is not enough.
-- reference: vibrational EELS measures ~55 meV for this mode (Hage et al., *Science* 2020). Letting the neighbours move brings it down to the measured value. **GPAW finite-difference phonons for the same 13-atom fragment as Hage (Si + 12 C, 78 displaced calculations) give 52.4 meV**, against 52 meV for Hage's fragment and ~55 meV from EELS and full phonons. MACE-MP-0 shows the same trend: 56.6 meV for the Si alone, 48.9 meV with its 3 C neighbours moving.
+- curvature k = 38.3 eV/Å², i.e. ħω = 75.5 meV for the Si vibrating alone (an upper bound, because the neighbours are frozen). GPAW, a different code, gives 37.5–37.8 eV/Å² for the same motion.
+- asymmetric well: at 0.24 Å the energy rises 1.33 eV toward the C but only 0.92 eV away from it (GPAW: 1.30 / 0.90 eV). The repulsion is steeper than the pull, so a harmonic U(r) is not enough.
+- reference: vibrational EELS measures ~55 meV for this mode (Hage et al., *Science* 2020). Letting the neighbours move brings it down to the measured value. **GPAW finite-difference phonons for the same 13-atom fragment as Hage (Si + 12 C, 78 displaced calculations) give the two in-plane Si modes at 52.4 meV and 123.1 meV, against 52 meV and 124 meV for Hage's fragment** (~55 meV from EELS and full phonons). The 52.4 meV mode carries most of the Si motion (weight 0.67). See `results/gpaw_phonon/RESULT.txt`. MACE-MP-0 shows the same trend: 56.6 meV for the Si alone, 48.9 meV with its 3 C neighbours moving.
 
 **3. Data quality matters more than model choice.** Our loader (`frametoforce`) keeps only the parts of the movie that are still crystal:
 
@@ -40,9 +40,26 @@ The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry 
 
 C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 
-**4. Machine-learned potential.** **TODO (Juan Pablo):** NequIP ensemble (3 seeds) trained on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom, each relaxed plus 20 rattled snapshots, plus 78 phonon displacements of SiC₃. Validation targets: projected Si–C 1.597 Å, Δz 0.755 Å, in-plane mode ~52–55 meV, and the QE scan (`src/validation/nequip_vs_qe.py`). **TODO:** test errors (including rattles only) and the QE comparison.
+**4. Machine-learned potential, tested against a code it never saw.** We trained a NequIP ensemble (3 seeds) on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom, each relaxed plus 20 rattled snapshots. Then we tested it against the QE reference, which was never used in training (`src/validation/nequip_vs_qe.py`, preliminary models):
 
-**5. The interaction curve.** **TODO:** the final U(r) for Si–C at the SiC₃ site, with its parameters and the checks above.
+| | QE (target) | seed 234 | seed 345 | seed 123 |
+|---|---|---|---|---|
+| in-plane k (eV/Å²) | 38.3 | 39.2 | 38.8 | 44.2 |
+| ħω, Si alone (meV) | 75.5 | 76.4 | 76.0 | 81.2 |
+| ΔE at 0.24 Å toward / away from the C (eV) | 1.33 / 0.92 | 1.34 / 0.94 | 1.37 / 0.96 | 1.48 / 1.00 |
+| relaxed projected Si–C (Å) | 1.598 | 1.597 | 1.597 | fails |
+| relaxed 3D Si–C (Å) | 1.758 | 1.767 | 1.765 | fails |
+| relaxed Δz (Å) | 0.73 | 0.756 | 0.753 | fails (Si leaves the sheet) |
+
+Two of the three models reproduce the QE geometry, stiffness and asymmetry within 1–3 %. The third pushes the Si out of the sheet during relaxation. That is a clear extrapolation failure, and the ensemble flags it. The training set had no large out-of-plane or stretched configurations. They are now computed (point 5) and are being added for the final models. **TODO:** final models, test errors (including rattles only).
+
+**5. The Si–C bond curve U(r).** GPAW scan of one Si–C bond at the SiC₃ site, Si moved along the 3D bond direction (`gpaw/stretch_scan.py`, data in `results/gpaw_stretch/`):
+
+- **relaxed** (bond length fixed, everything else relaxed; the effective bond curve): minimum at r₀ = 1.766 Å, bond stiffness 24–26 eV/Å²
+- **frozen lattice** (only the Si moves; an upper bound): 33 eV/Å²
+- both curves soften on stretching and stiffen on compression (Morse-like anharmonicity, a ≈ 1.4–1.5 Å⁻¹)
+- **what the scan does not give:** the well depth D. Stretching to 2.1 Å costs only 0.8 eV (relaxed), far from breaking the bond. A Morse curve with D fixed at 2.5 eV per bond does not fit: it shifts r₀ by 0.015–0.03 Å and misses points by 26–79 meV. With D free, the data prefer D ≈ 5–8 eV, but that is an extrapolation. We quote r₀, k and a from DFT, and D only as a range consistent with the published Si removal energy (7–8 eV).
+- the in-plane stiffness (point 2) and the bond stiffness measure different motions, so we keep them separate.
 
 ## Repository map
 
@@ -52,9 +69,10 @@ C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 | `src/validation/` | MACE-MP-0 reference: relaxation, Si–C and C–C scans, in-plane stiffness, comparison with the movie (`run_mace.py`, `scan_relaxed.py`, `data_nn.py`, `fig.py`, `compare_qe.py`). |
 | `src/validation/qe/` | Quantum ESPRESSO reference: converged SiC₃ relaxation and the in-plane vibration scan, with settings and results. |
 | `notebooks/literature_batch_extraction.ipynb` | Extracts Si–C numbers from 85 papers with the Claude Batch API: one row per configuration, with the location of each number in the paper. |
-| `gpaw/` | GPAW (PBE) workflow (Ameyo): relaxation + 20 rattled snapshots for the five structures (pristine, SiC₃, SiC₄, Si pair, Si adatom), exported as training data for the MLIP; `phonon.py`: local phonons of the Si (Si + 12 C, finite differences). Run on Juan Pablo's cluster. |
+| `gpaw/` | GPAW (PBE) workflow (Ameyo): relaxation + 20 rattled snapshots for the five structures (pristine, SiC₃, SiC₄, Si pair, Si adatom), exported as training data for the MLIP; `phonon.py`: local phonons of the Si (Si + 12 C, finite differences); `stretch_scan.py` / `fit_stretch.py`: Si–C bond stretch (frozen and relaxed), in-plane and out-of-plane Si scans, larger rattles (0.15 / 0.25 Å). Run on Juan Pablo's cluster. |
 | `src/validation/nequip_vs_qe.py` | Out-of-sample test of the NequIP potential against the QE reference (a different DFT code, never used in training): in-plane scan, relaxed geometry, forces. |
-| **TODO** | NequIP configs, dataset and trained models. |
+| `results/` | GPAW stretch scans and fit, GPAW phonons (`RESULT.txt`), NequIP-vs-QE summary. |
+| **TODO** | NequIP configs, dataset and trained models (link to Drive if too large). |
 | `docs/validation_hanan/` | Model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016) and the literature summary. |
 
 ## Reproduce
