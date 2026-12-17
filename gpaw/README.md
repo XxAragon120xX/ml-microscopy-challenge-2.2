@@ -100,9 +100,12 @@ conda activate gpaw && python export.py  # when the jobs are done -> export/*.ex
 
 | Quantity | MACE-MP-0 (Daniel) | STEM (strict SiC3, frames 1–32) | QE (Daniel) | GPAW (this) |
 |---|---|---|---|---|
-| Si–C, 3-D | 1.805 Å | – | pending | pending |
-| Si height above sheet | 1.54 Å | – | pending | pending |
-| Si–C, projected (seen from above) | 1.581 Å | 1.593 Å | pending | pending |
+| Si–C, 3-D | 1.805 Å | – | 1.758 Å | 1.766 Å |
+| Si height above sheet | 1.54 Å | – | 1.28 Å | 1.31 Å |
+| Δz (Si height above its 3 C) | 0.87 Å | – | 0.73 Å | 0.755 Å |
+| Si–C, projected (seen from above) | 1.581 Å | 1.593 Å (95 % range 1.569–1.617) | 1.598 Å | 1.597 Å |
+
+Si height above sheet is measured from the mean height of the 15 farthest C atoms (same as `helpers.geometry`); the QE value is computed the same way from `src/validation/qe/final.xyz`.
 
 ## Status (Dec 16, 03:00 IST)
 
