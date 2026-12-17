@@ -91,7 +91,7 @@ python validation/run_mace.py
 
 QE: see `src/validation/qe/README.md`. Use QE 7.5 from conda-forge. The Ubuntu package (6.7) crashes at startup on Colab.
 
-**TODO:** exact dependency versions (`requirements.txt`).
+Dependencies: `pip install -r requirements.txt` (GPAW, NequIP and QE are optional and listed there).
 
 ## Calibration and caveats
 
@@ -121,4 +121,4 @@ QE: see `src/validation/qe/README.md`. Use QE 7.5 from conda-forge. The Ubuntu p
 
 ## License
 
-**TODO:** MIT, added before the repository is made public.
+MIT, see `LICENSE`. The STEM data belong to the organizers and are not redistributed here.
