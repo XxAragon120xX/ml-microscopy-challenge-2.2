@@ -55,11 +55,15 @@ Two of the three models reproduce the QE geometry, stiffness and asymmetry withi
 
 **5. The Si–C bond curve U(r).** GPAW scan of one Si–C bond at the SiC₃ site, Si moved along the 3D bond direction (`gpaw/stretch_scan.py`, data in `results/gpaw_stretch/`):
 
-- **relaxed** (bond length fixed, everything else relaxed; the effective bond curve): minimum at r₀ = 1.766 Å, bond stiffness 24–26 eV/Å²
-- **frozen lattice** (only the Si moves; an upper bound): 33 eV/Å²
+- **relaxed** (bond length fixed, everything else relaxed; the effective bond curve): Morse fit with D free gives **r₀ = 1.766 Å, k = 24.2 eV/Å², a = 1.51 Å⁻¹** (rms 0.3 meV)
+- **frozen lattice** (only the Si moves; an upper bound): k = 32.7 eV/Å²
 - both curves soften on stretching and stiffen on compression (Morse-like anharmonicity, a ≈ 1.4–1.5 Å⁻¹)
 - **what the scan does not give:** the well depth D. Stretching to 2.1 Å costs only 0.8 eV (relaxed), far from breaking the bond. A Morse curve with D fixed at 2.5 eV per bond does not fit: it shifts r₀ by 0.015–0.03 Å and misses points by 26–79 meV. With D free, the data prefer D ≈ 5–8 eV, but that is an extrapolation. We quote r₀, k and a from DFT, and D only as a range consistent with the published Si removal energy (7–8 eV).
 - the in-plane stiffness (point 2) and the bond stiffness measure different motions, so we keep them separate.
+
+![Si–C curve and model vs experiment](docs/validation_hanan/20261217_Hanan_SiC3_Morse_Validation_v4.png)
+
+*Left: GPAW relaxed Si–C stretch with the D-free Morse fit (r₀ = 1.766 Å, k = 24.2 eV/Å², a ≈ 1.51 Å⁻¹; D ≈ 5.3 eV is an extrapolation). Right: projected Si–C from every method; the STEM bars are 95 % confidence intervals. Figure: Hanan Absike.*
 
 ## Repository map
 
@@ -73,7 +77,7 @@ Two of the three models reproduce the QE geometry, stiffness and asymmetry withi
 | `src/validation/nequip_vs_qe.py` | Out-of-sample test of the NequIP potential against the QE reference (a different DFT code, never used in training): in-plane scan, relaxed geometry, forces. |
 | `results/` | GPAW stretch scans and fit, GPAW phonons (`RESULT.txt`), NequIP-vs-QE summary. |
 | **TODO** | NequIP configs, dataset and trained models (link to Drive if too large). |
-| `docs/validation_hanan/` | Model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016) and the literature summary. |
+| `docs/validation_hanan/` | Final figure (v4), model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016), Valency and beam-damage note, literature summary. |
 
 ## Reproduce
 
