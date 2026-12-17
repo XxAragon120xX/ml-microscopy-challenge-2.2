@@ -12,15 +12,15 @@ The STEM coordinates are 2-D, noisy and beam-damaged, so they are not used as DF
 sites exist (Elena's census) and they are the **test**: the model must reproduce the measured projected Si–C
 distance (strict SiC3 median 1.593 Å, Daniel's loader) and the C–C distance (1.42 Å).
 
-## The five structures (5×5 graphene supercell, 16 Å vacuum)
+## The five structures (4×4 graphene supercell, 16 Å vacuum)
 
 | Name | What it is | Atoms |
 |---|---|---|
-| `pristine` | perfect graphene, reference | 50 C |
-| `SiC3` | one C replaced by Si (3 C neighbours); Si buckles out of the sheet | 49 C + Si |
-| `SiC4` | Si in a divacancy (two C removed, 4 C neighbours); the vacancy case | 48 C + Si |
-| `Si_pair` | two neighbouring C replaced by Si (Si–Si dimer in the lattice) | 48 C + 2 Si |
-| `Si_adatom` | extra Si on top of a C–C bond (bridge site), spin-polarised | 50 C + Si |
+| `pristine` | perfect graphene, reference | 32 C |
+| `SiC3` | one C replaced by Si (3 C neighbours); Si buckles out of the sheet | 31 C + Si |
+| `SiC4` | Si in a divacancy (two C removed, 4 C neighbours); the vacancy case | 30 C + Si |
+| `Si_pair` | two neighbouring C replaced by Si (Si–Si dimer in the lattice) | 30 C + 2 Si |
+| `Si_adatom` | extra Si on top of a C–C bond (bridge site), spin-polarised | 32 C + Si |
 
 ## Files
 
@@ -54,9 +54,9 @@ Matched to Daniel's QE run (his settings, 16 Dec 01:41 IST).
 | k-points | 4×4×1, Γ-centred | 4×4×1 (unshifted, includes Γ) | same |
 | Smearing | Marzari–Vanderbilt 0.136 eV | mv, degauss 0.01 Ry (= 0.136 eV) | same |
 | SCF mixing | GPAW default | mixing_beta 0.3 | different algorithms; only affects speed, not the answer |
-| Lattice constant a0 | 2.467 Å | not given yet | **to confirm** |
-| Vacuum | 16 Å | not given yet | **to confirm** |
-| Force threshold | 0.0257 eV/Å | QE default 1e-3 Ry/Bohr assumed | **to confirm** |
+| Lattice constant a0 | 2.467 Å | 2.467 Å | same |
+| Vacuum | 16 Å | 16 Å | same |
+| Force threshold | 0.0257 eV/Å | 1e-3 Ry/Bohr (= 0.0257 eV/Å) | same |
 | Spin | off (SiC3) | off assumed (QE default) | adatom only is spin-polarised here |
 | `FAST = True` | 300 eV, 2×2×1, 0.1 eV/Å | | cheap smoke test; its files are kept apart by cutoff |
 
@@ -100,12 +100,14 @@ conda activate gpaw && python export.py  # when the jobs are done -> export/*.ex
 
 | Quantity | MACE-MP-0 (Daniel) | STEM (strict SiC3, frames 1–32) | QE (Daniel) | GPAW (this) |
 |---|---|---|---|---|
-| Si–C, 3-D | 1.805 Å | – | pending | pending |
-| Si height above sheet | 1.54 Å | – | pending | pending |
-| Si–C, projected (seen from above) | 1.581 Å | 1.593 Å | pending | pending |
+| Si–C, 3-D | 1.805 Å | – | 1.758 Å | 1.766 Å |
+| Si height above sheet | 1.54 Å | – | 1.28 Å | 1.31 Å |
+| Δz (Si height above its 3 C) | 0.87 Å | – | 0.73 Å | 0.755 Å |
+| Si–C, projected (seen from above) | 1.581 Å | 1.593 Å (95 % range 1.569–1.617) | 1.598 Å | 1.597 Å |
+
+Si height above sheet is measured from the mean height of the 15 farthest C atoms (same as `helpers.geometry`); the QE value is computed the same way from `src/validation/qe/final.xyz`.
 
 ## Status (Dec 16, 03:00 IST)
 
-- Settings matched to Daniel's QE run, except three values still to confirm from his input file:
-  lattice constant (2.467 Å), vacuum (16 Å), force threshold (0.0257 eV/Å).
+- Settings matched to Daniel's QE run, including lattice constant (2.467 Å), vacuum (16 Å) and force threshold (0.0257 eV/Å).
 - SiC3 relaxation with these settings running on Ameyo's PC; all five structures ready for the cluster.

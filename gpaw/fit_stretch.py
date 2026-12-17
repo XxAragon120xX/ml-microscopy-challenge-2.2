@@ -9,8 +9,11 @@ stretch_scans_ecut<E>.csv (in-plane, out-of-plane, rattles)
 and export/SiC3_stretch_<mode>_GPAW.extxyz for every mode (production only).
 
 Energies: dE(r) = E(r) - E(frozen, r = 1.766 A) (the relaxed SiC3), in eV.
-Morse  U(r) = D (1 - exp(-a (r - r0)))^2 + c, with D fixed (literature, not measured by the scan),
-fitted to r <= FIT_MAX. Curvature along the bond k = 2 D a^2. The cubic term of a local
+Morse  U(r) = D (1 - exp(-a (r - r0)))^2 + c, fitted to r <= FIT_MAX with D, a, r0, c all free
+(default), or with D fixed via --D (e.g. --D 2.5 or --D 7.5). Curvature along the bond k = 2 D a^2.
+The scan reaches only ~1 eV above the minimum, so the fitted D is an extrapolation: quote r0, k and a,
+and D only as a range (compare the 7-8 eV Si removal energy). A fixed D = 2.5 eV does not fit the
+production data (r0 shifts by 0.015-0.03 A, rms 26-79 meV). The cubic term of a local
 polynomial fit (|r - r_min| <= 0.15 A) gives the anharmonicity without assuming a Morse shape.
 """
 
@@ -28,7 +31,7 @@ from ase.io import write
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import settings as s  # noqa: E402
 
-D_LIT = 2.5        # eV per Si-C bond (~7.5 eV Si removal / 3); literature, as in Hanan's figure
+D_GUESS = 5.0      # eV, starting value for the free-D fit (not a literature value)
 FIT_MAX = 2.10     # A; points beyond are shown but not fitted (Hanan)
 R_EQ = 1.766
 
@@ -36,7 +39,8 @@ R_EQ = 1.766
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     p.add_argument('--fast', action='store_true', help='read the cheap test results (ecut 300)')
-    p.add_argument('--D', type=float, default=D_LIT, help='Morse depth in eV (fixed)')
+    p.add_argument('--D', type=float, default=None,
+                   help='fix the Morse depth to this value in eV (default: fit D freely)')
     return p.parse_args()
 
 
@@ -53,22 +57,37 @@ def morse(r, a, r0, c, D):
     return D * (1 - np.exp(-a * (r - r0))) ** 2 + c
 
 
-def fit_morse(r, e, D):
+def fit_morse(r, e, D=None):
+    """Morse fit to r <= FIT_MAX. D=None: D is a free parameter; otherwise D is fixed to that value."""
     from scipy.optimize import curve_fit
     m = r <= FIT_MAX + 1e-6
-    if m.sum() < 3:
+    free = D is None
+    if m.sum() < (4 if free else 3):
         return None
     import warnings
-    with warnings.catch_warnings():   # with exactly 3 points there is no error estimate (NaN): fine for a test
+    r0_guess = r[m][np.argmin(e[m])]
+    with warnings.catch_warnings():   # with as many points as parameters there is no error estimate (NaN)
         warnings.simplefilter('ignore')
-        p, cov = curve_fit(lambda x, a, r0, c: morse(x, a, r0, c, D), r[m], e[m],
-                           p0=[1.7, r[m][np.argmin(e[m])], 0.0], maxfev=20000)
-    err = np.sqrt(np.diag(cov)) if np.all(np.isfinite(cov)) else [np.nan] * 3
-    a, r0, c = p
-    rms = float(np.sqrt(np.mean((morse(r[m], a, r0, c, D) - e[m]) ** 2)))
-    return dict(D_eV_fixed=D, a_per_A=float(a), a_err=float(err[0]), r0_A=float(r0), r0_err=float(err[1]),
-                offset_eV=float(c), k_eV_per_A2=float(2 * D * a * a), rms_eV=rms, n_points=int(m.sum()),
-                fit_max_A=FIT_MAX)
+        try:
+            if free:
+                p, cov = curve_fit(lambda x, a, r0, c, d: morse(x, a, r0, c, d), r[m], e[m],
+                                   p0=[1.5, r0_guess, 0.0, D_GUESS],
+                                   bounds=([0.1, 1.4, -1.0, 0.1], [10.0, 2.2, 1.0, 100.0]), maxfev=20000)
+            else:
+                p, cov = curve_fit(lambda x, a, r0, c: morse(x, a, r0, c, D), r[m], e[m],
+                                   p0=[1.7, r0_guess, 0.0], maxfev=20000)
+        except RuntimeError as exc:
+            print(f'warning: Morse fit failed ({exc})')
+            return None
+    err = np.sqrt(np.diag(cov)) if np.all(np.isfinite(cov)) else [np.nan] * len(p)
+    a, r0, c = p[:3]
+    d = float(p[3]) if free else float(D)
+    rms = float(np.sqrt(np.mean((morse(r[m], a, r0, c, d) - e[m]) ** 2)))
+    return dict(D_free=free, D_eV=d, D_err=float(err[3]) if free else None,
+                D_note='extrapolated: the scan reaches ~1 eV, quote D only as a range' if free else 'fixed by --D',
+                a_per_A=float(a), a_err=float(err[0]), r0_A=float(r0), r0_err=float(err[1]),
+                offset_eV=float(c), k_eV_per_A2=float(2 * d * a * a), rms_eV=rms, n_points=int(m.sum()),
+                n_params=4 if free else 3, fit_max_A=FIT_MAX)
 
 
 def fit_poly(r, e):
@@ -173,8 +192,9 @@ def main():
             ax.plot([x['r_A'] for x in t], [x['dE_eV'] for x in t], 'o', color=col, label=f'GPAW {mode}')
             m = fits[mode]['morse']
             if m:
-                ax.plot(rr, morse(rr, m['a_per_A'], m['r0_A'], m['offset_eV'], args.D), '-', color=col, lw=1,
-                        label=f'Morse fit (r0 {m["r0_A"]:.3f} A, k {m["k_eV_per_A2"]:.1f} eV/A$^2$)')
+                dlab = f'D {m["D_eV"]:.1f} eV ' + ('free' if m['D_free'] else 'fixed')
+                ax.plot(rr, morse(rr, m['a_per_A'], m['r0_A'], m['offset_eV'], m['D_eV']), '-', color=col, lw=1,
+                        label=f'Morse fit (r0 {m["r0_A"]:.3f} A, k {m["k_eV_per_A2"]:.1f} eV/A$^2$, {dlab})')
         ax.axvline(FIT_MAX, color='grey', ls=':', lw=1)
         ax.set_xlabel('3-D Si-C distance r (A)')
         ax.set_ylabel('E(r) - E(relaxed SiC$_3$) (eV)')
