@@ -54,9 +54,9 @@ Matched to Daniel's QE run (his settings, 16 Dec 01:41 IST).
 | k-points | 4×4×1, Γ-centred | 4×4×1 (unshifted, includes Γ) | same |
 | Smearing | Marzari–Vanderbilt 0.136 eV | mv, degauss 0.01 Ry (= 0.136 eV) | same |
 | SCF mixing | GPAW default | mixing_beta 0.3 | different algorithms; only affects speed, not the answer |
-| Lattice constant a0 | 2.467 Å | not given yet | **to confirm** |
-| Vacuum | 16 Å | not given yet | **to confirm** |
-| Force threshold | 0.0257 eV/Å | QE default 1e-3 Ry/Bohr assumed | **to confirm** |
+| Lattice constant a0 | 2.467 Å | 2.467 Å | same |
+| Vacuum | 16 Å | 16 Å | same |
+| Force threshold | 0.0257 eV/Å | 1e-3 Ry/Bohr (= 0.0257 eV/Å) | same |
 | Spin | off (SiC3) | off assumed (QE default) | adatom only is spin-polarised here |
 | `FAST = True` | 300 eV, 2×2×1, 0.1 eV/Å | | cheap smoke test; its files are kept apart by cutoff |
 
@@ -106,6 +106,5 @@ conda activate gpaw && python export.py  # when the jobs are done -> export/*.ex
 
 ## Status (Dec 16, 03:00 IST)
 
-- Settings matched to Daniel's QE run, except three values still to confirm from his input file:
-  lattice constant (2.467 Å), vacuum (16 Å), force threshold (0.0257 eV/Å).
+- Settings matched to Daniel's QE run, including lattice constant (2.467 Å), vacuum (16 Å) and force threshold (0.0257 eV/Å).
 - SiC3 relaxation with these settings running on Ameyo's PC; all five structures ready for the cluster.
