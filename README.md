@@ -2,7 +2,16 @@
 
 **ML for Microscopy Hackathon 3 · Challenge 2.2 (Graphene Force-Field Discovery) · Team ATLAS**
 
-> **Video:** *(YouTube link, added at submission)* · **Write-up:** *(link, added at submission)*
+> **Video:** *(YouTube link, added at submission)*
+>
+> | Document | Links |
+> |---|---|
+> | **Write-up (2 pages)** | [Google Doc](https://docs.google.com/document/d/1Rbx7vfS7Leiy0EE8mhjPyxnIPk3xaRgnZFGX2kc2TpQ/edit) · [PDF](https://drive.google.com/file/d/1xyqA4007vbX20pUI-Q49l0n0Q4GzlLD1/view) |
+> | S1 Extended write-up | [Google Doc](https://docs.google.com/document/d/1WLRUpxjjZOVmTU9b9YVwl0nRo2dJhg9DXebgDEpLYzY/edit) |
+> | S8 Model vs experiment, final figure | [`docs/validation_hanan/`](docs/validation_hanan/) |
+> | S9 How we used Valency | [Google Doc](https://docs.google.com/document/d/1FpXE3BmH8DKLuK15MTXUw24vR68nRB3oTTpnRwt_YRE/edit) · [PDF](https://drive.google.com/file/d/1WV9bYOllmBSnsjKKqFXA2GwcZRLa0_1E/view) |
+> | S10 How we used Claude | [Google Doc](https://docs.google.com/document/d/15sS_nlbAAufeGfvR_IGJddQ4hRlpAf1KKMvcxIXam60/edit) · [PDF](https://drive.google.com/file/d/1sLKAWFvTJSYKu3XJUCx1qnmmVG95LC9l/view) |
+> | S11 Literature by topic | [Google Doc](https://docs.google.com/document/d/17-bWdJkhTpTcy-AnPsfV-ag1FGkWQAIlajLHVsDxO5I/edit) · [PDF](https://drive.google.com/file/d/1VPjkN4Av3AYyj9GZfN8uJUeOlfgOLT3b/view) |
 
 ## The question in one paragraph
 
@@ -58,7 +67,7 @@ All five models agree with each other to 0.2 % and with QE to within 2 %, and th
 - **relaxed** (bond length fixed, everything else relaxed; the effective bond curve): Morse fit with D free gives **r₀ = 1.766 Å, k = 24.2 eV/Å², a = 1.51 Å⁻¹** (rms 0.3 meV)
 - **frozen lattice** (only the Si moves; an upper bound): k = 32.7 eV/Å²
 - both curves soften on stretching and stiffen on compression (Morse-like anharmonicity, a ≈ 1.4–1.5 Å⁻¹)
-- **what the scan does not give:** the well depth D. Stretching to 2.1 Å costs only 0.8 eV (relaxed), far from breaking the bond. A Morse curve with D fixed at 2.5 eV per bond does not fit: it shifts r₀ by 0.015–0.03 Å and misses points by 26–79 meV. With D free, the data prefer D ≈ 5–8 eV, but that is an extrapolation. We quote r₀, k and a from DFT, and D only as a range consistent with the published Si removal energy (7–8 eV).
+- **what the scan does not give:** the well depth D. Stretching to 2.1 Å costs only 0.8 eV (relaxed), far from breaking the bond. A Morse curve with D fixed at 2.5 eV per bond does not fit: it shifts r₀ by 0.015–0.03 Å and misses points by 26–79 meV. With D free, the data prefer D ≈ 5–8 eV, but that is an extrapolation. We quote r₀, k and a from DFT, and D only as a range (5–8 eV).
 - the in-plane stiffness (point 2) and the bond stiffness measure different motions, so we keep them separate.
 
 ![Si–C curve and model vs experiment](docs/validation_hanan/20261217_Hanan_SiC3_Morse_Validation_v4.png)
@@ -107,7 +116,7 @@ Dependencies: `pip install -r requirements.txt` (GPAW, NequIP and QE are optiona
 
 | Member | Contribution |
 |---|---|
-| Elena Polyakova | Scientific lead: hypotheses, intermediate reports, literature base, organization, video |
+| Elena Polyakova | Coordination, quality control of the STEM frames, literature, intermediate reports, video |
 | Ameyo Jha | GPAW calculations for the five structures, Manim animations |
 | Daniel Aragon Giraldo | Loader and QC, MACE-MP-0 and Quantum ESPRESSO references, vibration scan, literature extraction, repository |
 | Juan Pablo Gonzalez Rojas | Ran the GPAW production calculations, NequIP potential |
