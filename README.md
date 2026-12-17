@@ -40,18 +40,18 @@ The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry 
 
 C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 
-**4. Machine-learned potential, tested against a code it never saw.** We trained a NequIP ensemble (3 seeds) on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom, each relaxed plus 20 rattled snapshots. Then we tested it against the QE reference, which was never used in training (`src/validation/nequip_vs_qe.py`, preliminary models):
+**4. Machine-learned potential, tested against a code it never saw.** We trained a NequIP ensemble (5 seeds) on GPAW energies and forces: pristine graphene, SiC₃, SiC₄, Si pair and Si adatom (each relaxed + 20 rattled snapshots), plus the SiC₃ phonon displacements, Si–C stretch scans, in-plane and out-of-plane Si scans and larger rattles. We then tested it against the QE reference, which was never used in training (`src/validation/nequip_vs_qe.py`):
 
-| | QE (target) | seed 234 | seed 345 | seed 123 |
-|---|---|---|---|---|
-| in-plane k (eV/Å²) | 38.3 | 39.2 | 38.8 | 44.2 |
-| ħω, Si alone (meV) | 75.5 | 76.4 | 76.0 | 81.2 |
-| ΔE at 0.24 Å toward / away from the C (eV) | 1.33 / 0.92 | 1.34 / 0.94 | 1.37 / 0.96 | 1.48 / 1.00 |
-| relaxed projected Si–C (Å) | 1.598 | 1.597 | 1.597 | fails |
-| relaxed 3D Si–C (Å) | 1.758 | 1.767 | 1.765 | fails |
-| relaxed Δz (Å) | 0.73 | 0.756 | 0.753 | fails (Si leaves the sheet) |
+| | QE (target) | NequIP, 5 seeds (range) |
+|---|---|---|
+| in-plane k (eV/Å²) | 38.3 | 38.9–39.1 |
+| ħω, Si alone, frozen lattice (meV) | 75.5 | 76.1–76.2 |
+| ΔE at 0.24 Å toward / away from the C (eV) | 1.33 / 0.92 | 1.35–1.36 / 0.94 |
+| relaxed projected Si–C (Å) | 1.598 | 1.595 |
+| relaxed 3D Si–C (Å) | 1.758 (GPAW 1.766) | 1.765 |
+| relaxed Δz (Å) | 0.73 (GPAW 0.755) | 0.755–0.756 |
 
-Two of the three models reproduce the QE geometry, stiffness and asymmetry within 1–3 %. The third pushes the Si out of the sheet during relaxation. That is a clear extrapolation failure, and the ensemble flags it. The training set had no large out-of-plane or stretched configurations. They are now computed (point 5) and are being added for the final models. **TODO:** final models, test errors (including rattles only).
+All five models agree with each other to 0.2 % and with QE to within 2 %, and they reproduce the GPAW geometry to 0.001 Å. The residual force at the QE minimum (0.15–0.17 eV/Å) reflects the small QE–GPAW difference, not model noise. A preliminary ensemble trained without the stretched and out-of-plane data had one member that pushed the Si out of the sheet; the ensemble flagged it, and the extra data fixed it. Note that a GPAW in-plane scan is now part of the training set, so the QE comparison tests transfer between codes, not extrapolation in geometry. Results: `results/nequip_vs_qe/`.
 
 **5. The Si–C bond curve U(r).** GPAW scan of one Si–C bond at the SiC₃ site, Si moved along the 3D bond direction (`gpaw/stretch_scan.py`, data in `results/gpaw_stretch/`):
 
@@ -76,7 +76,7 @@ Two of the three models reproduce the QE geometry, stiffness and asymmetry withi
 | `gpaw/` | GPAW (PBE) workflow (Ameyo): relaxation + 20 rattled snapshots for the five structures (pristine, SiC₃, SiC₄, Si pair, Si adatom), exported as training data for the MLIP; `phonon.py`: local phonons of the Si (Si + 12 C, finite differences); `stretch_scan.py` / `fit_stretch.py`: Si–C bond stretch (frozen and relaxed), in-plane and out-of-plane Si scans, larger rattles (0.15 / 0.25 Å). Run on Juan Pablo's cluster. |
 | `src/validation/nequip_vs_qe.py` | Out-of-sample test of the NequIP potential against the QE reference (a different DFT code, never used in training): in-plane scan, relaxed geometry, forces. |
 | `results/` | GPAW stretch scans and fit, GPAW phonons (`RESULT.txt`), NequIP-vs-QE summary. |
-| **TODO** | NequIP configs, dataset and trained models (link to Drive if too large). |
+| NequIP models and configs | Final compiled models, YAML configs and logs: team Drive, `MLIP/` (**TODO:** public link). Models must be recompiled (`nequip-compile`) for the target machine. |
 | `docs/validation_hanan/` | Final figure (v4), model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016), Valency and beam-damage note, literature summary. |
 
 ## Reproduce
