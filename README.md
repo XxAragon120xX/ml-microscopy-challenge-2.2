@@ -85,7 +85,7 @@ All five models agree with each other to 0.2 % and with QE to within 2 %, and th
 | `gpaw/` | GPAW (PBE) workflow (Ameyo): relaxation + 20 rattled snapshots for the five structures (pristine, SiC₃, SiC₄, Si pair, Si adatom), exported as training data for the MLIP; `phonon.py`: local phonons of the Si (Si + 12 C, finite differences); `stretch_scan.py` / `fit_stretch.py`: Si–C bond stretch (frozen and relaxed), in-plane and out-of-plane Si scans, larger rattles (0.15 / 0.25 Å). Run on Juan Pablo's cluster. |
 | `src/validation/nequip_vs_qe.py` | Out-of-sample test of the NequIP potential against the QE reference (a different DFT code, never used in training): in-plane scan, relaxed geometry, forces. |
 | `results/` | GPAW stretch scans and fit, GPAW phonons (`RESULT.txt`), NequIP-vs-QE summary. |
-| NequIP models and configs | Final compiled models, YAML configs and logs: team Drive, `MLIP/` (**TODO:** public link). Models must be recompiled (`nequip-compile`) for the target machine. |
+| NequIP models and configs | [Drive folder `model2`](https://drive.google.com/drive/folders/1O7bqKfva5qjeKXCRIYw0lgE6MGBH0QMk): training data, YAML configs, `nequip_vs_qe_extended` results, and checkpoints (`best.ckpt` in `model2/checkpoints`, logs in `logs/`). Compile for your own machine with `nequip-compile`. |
 | `docs/validation_hanan/` | Final figure (v4), model-versus-experiment table (geometry kept separate from stiffness), literature notes (Zhou 2012, Chen 2016), Valency and beam-damage note, literature summary. |
 
 ## Reproduce
