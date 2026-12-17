@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import settings as s  # noqa: E402
 
 D_GUESS = 5.0      # eV, starting value for the free-D fit (not a literature value)
-FIT_MAX = 2.10     # A; points beyond are shown but not fitted (Hanan)
+FIT_MAX = 2.10     # A; points beyond are shown but not fitted
 R_EQ = 1.766
 
 
@@ -67,7 +67,7 @@ def fit_morse(r, e, D=None):
     import warnings
     r0_guess = r[m][np.argmin(e[m])]
     with warnings.catch_warnings():   # with as many points as parameters there is no error estimate (NaN)
-        warnings.simplefilter('ignore')
+        warnings.simplefilter('ignore')     # to stop curve_fit printing a harmless warning on small fits
         try:
             if free:
                 p, cov = curve_fit(lambda x, a, r0, c, d: morse(x, a, r0, c, d), r[m], e[m],

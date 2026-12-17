@@ -1,6 +1,5 @@
 """
 Si-C bond stretch scan and other large distortions of the relaxed SiC3
-(Daniel's plan, Slack 17 Dec 00:13 IST; extra sets asked by Juan Pablo, 17 Dec 01:26 IST).
 
 The Si is moved along the 3-D direction of ONE Si-C bond, so that this bond has length r.
   frozen     : every other atom stays at the relaxed SiC3 position, one single point per r
@@ -8,7 +7,7 @@ The Si is moved along the 3-D direction of ONE Si-C bond, so that this bond has 
                PIN_RADIUS from the Si are pinned, everything else relaxes to fmax 0.05 eV/A
 Extra training data (single points, frozen lattice):
   inplane    : Si slid flat (same height) along the projected direction of the same bond,
-               offset x in A, + = away from that C, - = towards it (cf. Daniel's QE in-plane scan)
+               offset x in A, + = away from that C, - = towards it
   outofplane : Si moved straight up/down, offset in A (-0.755 makes the site flat)
   rattle     : the Si and its 3 C shaken by a Gaussian of --stdev A per x/y/z, the rest by 0.05 A,
                frames with C-C < 1.25 A or Si-C < 1.50 A redrawn (--n frames).
@@ -24,7 +23,6 @@ Usage (needs a finished `relax.py SiC3` at the production settings, ecut 612):
 
 Every point is its own row in results/stretch/<mode>_r<r>.db, so a killed job skips
 finished points, and relaxed points can run as separate jobs at the same time.
-Afterwards: python fit_stretch.py  (table, Morse fit, plot, .extxyz for Juan Pablo).
 """
 
 import argparse
@@ -43,17 +41,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import settings as s  # noqa: E402
 import helpers as h  # noqa: E402
 
-# Daniel's grid (3-D Si-C distance, A; relaxed SiC3 has 1.766)
 FROZEN_GRID = [1.55, 1.62, 1.68, 1.72, 1.766, 1.80, 1.86, 1.95, 2.10, 2.30, 2.60]
 RELAXED_GRID = [1.62, 1.70, 1.76, 1.90, 2.10]
 INPLANE_GRID = [-0.30, -0.24, -0.16, -0.08, 0.08, 0.16, 0.24, 0.30]   # A; 0 is the frozen r = 1.766 point
 OUTOFPLANE_GRID = [-0.75, -0.50, -0.25, 0.25, 0.50]                 # A
 GRIDS = {'frozen': FROZEN_GRID, 'relaxed': RELAXED_GRID, 'inplane': INPLANE_GRID, 'outofplane': OUTOFPLANE_GRID}
-RELAX_FMAX = 0.05           # eV/A, Daniel
+RELAX_FMAX = 0.05           # eV/A
 RELAX_STEPS = 200
 PIN_RADIUS = 5.0            # A: C atoms farther than this from the Si are fixed in the relaxed runs
                             # (in the 4x4 cell that is the outer 7 C atoms)
-# the starting structure is always the production relaxation (relax.py SiC3)
+
 START_KEY = {'structure': 'SiC3', 'ecut': 612, 'kx': 4, 'force_tol': 0.0257}
 
 
@@ -128,18 +125,20 @@ def shifted(atoms, si, c, mode, x):
 
 
 RATTLE_BACKGROUND = 0.05    # A; the rest of the sheet, same as the existing rattles
-MIN_CC, MIN_SIC = 1.25, 1.50  # A; frames with a C-C or Si-C closer than this are redrawn (agreed with Juan Pablo)
+MIN_CC, MIN_SIC = 1.25, 1.50  # A; frames with a C-C or Si-C closer than these distance values are redrawn
 
 
 def rattled(atoms, stdev, i, site, si=None, nn=None):
     """
-    Frame i of a large rattle. site=True: the Si and its 3 C neighbours are shaken by stdev
+    Frame i of a large rattle. 
+    site=True: the Si and its 3 C neighbours are shaken by stdev
     (Gaussian, per x/y/z), the other atoms by RATTLE_BACKGROUND, and frames where two atoms come
     unphysically close (C-C < MIN_CC or Si-C < MIN_SIC) are skipped, so frame i is the i-th
-    acceptable draw. site=False: every atom shaken by stdev, no filter (as rattle.py does).
+    acceptable draw. 
+    site=False: every atom shaken by stdev, no filter.
     Deterministic: every MPI rank and every rerun builds the same frame.
     """
-    base = int(round(stdev * 10000)) * 1000          # different from rattle.py (seeds 1000 + i)
+    base = int(round(stdev * 10000)) * 1000          
     if not site:
         at = atoms.copy()
         at.rattle(stdev=stdev, seed=base + i)
@@ -202,7 +201,7 @@ def relaxed_point(atoms0, si, c, r, pinned, fmax, steps):
 
 
 def for_db(atoms):
-    """Copy with no constraints and the RAW forces (training data must not have zeroed forces)."""
+    """Copy with no constraints and the RAW forces."""
     raw_f = atoms.get_forces(apply_constraint=False)
     e = atoms.get_potential_energy()
     out = atoms.copy()

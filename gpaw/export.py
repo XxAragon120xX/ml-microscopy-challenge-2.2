@@ -1,5 +1,5 @@
 """
-Collect every GPAW energy + forces into .extxyz files for the ML potential (Juan Pablo).
+Collect every GPAW energy + forces into .extxyz files for the ML potential.
 
 Usage:  python export.py            all structures that have results
         python export.py SiC3       one structure

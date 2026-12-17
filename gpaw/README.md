@@ -1,16 +1,16 @@
 # gpaw/: GPAW (PBE) reference data for Challenge 2.2
 
-**Owner:** Ameyo (Subho) · **Team:** ATLAS · **Challenge:** ML for Microscopy Hackathon 2026, 2.2 Graphene Force-Field Discovery
+**Owner:** Ameyo · **Team:** ATLAS · **Challenge:** ML for Microscopy Hackathon 2026, 2.2 Graphene Force-Field Discovery
 
 ## Purpose
 
-1. **Cross-check** Daniel's Quantum ESPRESSO (QE) and MACE-MP-0 results for a substitutional Si in graphene (SiC3)
+1. **Cross-check** the team's Quantum ESPRESSO (QE) and MACE-MP-0 results for a substitutional Si in graphene (SiC3)
    with an independent DFT code (GPAW, PBE).
-2. **Produce DFT training data** (energies + forces) for the ML potential that Juan Pablo trains (NequIP).
+2. **Produce DFT training data** (energies + forces) for the ML potential (NequIP).
 
 The STEM coordinates are 2-D, noisy and beam-damaged, so they are not used as DFT input. They tell us which Si
-sites exist (Elena's census) and they are the **test**: the model must reproduce the measured projected Si–C
-distance (strict SiC3 median 1.593 Å, Daniel's loader) and the C–C distance (1.42 Å).
+sites exist and they are the **test**: the model must reproduce the measured projected Si–C
+distance (strict SiC3 median 1.593 Å) and the C–C distance (1.42 Å).
 
 ## The five structures (4×4 graphene supercell, 16 Å vacuum)
 
@@ -43,9 +43,9 @@ from its trajectory.
 
 ## Settings (current values)
 
-Matched to Daniel's QE run (his settings, 16 Dec 01:41 IST).
+Matched to the team's QE run (16 Dec 01:41 IST).
 
-| Setting | GPAW (this) | Daniel's QE | Note |
+| Setting | GPAW | QE | Note |
 |---|---|---|---|
 | XC functional | PBE | PBE | same |
 | Cell | 4×4 supercell, fixed cell | 4×4, C31Si (32 atoms), fixed cell | same (MACE run was 5×5) |
@@ -94,11 +94,11 @@ conda activate gpaw && python export.py  # when the jobs are done -> export/*.ex
 | `results/relax/`, `results/rattle/` | ASE databases (one row per finished calculation) |
 | `traj/relax_<structure>_ecut<E>.traj` | every relaxation step |
 | `logs/` | GPAW logs (`gpaw_*.txt`), BFGS logs, job output |
-| `export/<structure>_GPAW.extxyz`, `export/all_GPAW.extxyz` | **for Juan Pablo**: positions (Å), energy (eV), forces (eV/Å); no stress. Each frame has `structure`, `kind` (relax/rattle), `step`, `code`, `xc`, `ecut` in its info line |
+| `export/<structure>_GPAW.extxyz`, `export/all_GPAW.extxyz` | positions (Å), energy (eV), forces (eV/Å); no stress. Each frame has `structure`, `kind` (relax/rattle), `step`, `code`, `xc`, `ecut` in its info line |
 
 ## Numbers to compare SiC3 with
 
-| Quantity | MACE-MP-0 (Daniel) | STEM (strict SiC3, frames 1–32) | QE (Daniel) | GPAW (this) |
+| Quantity | MACE-MP-0 | STEM (strict SiC3, frames 1–32) | QE | GPAW |
 |---|---|---|---|---|
 | Si–C, 3-D | 1.805 Å | – | 1.758 Å | 1.766 Å |
 | Si height above sheet | 1.54 Å | – | 1.28 Å | 1.31 Å |
@@ -109,5 +109,5 @@ Si height above sheet is measured from the mean height of the 15 farthest C atom
 
 ## Status (Dec 16, 03:00 IST)
 
-- Settings matched to Daniel's QE run, including lattice constant (2.467 Å), vacuum (16 Å) and force threshold (0.0257 eV/Å).
-- SiC3 relaxation with these settings running on Ameyo's PC; all five structures ready for the cluster.
+- Settings matched to the QE run, including lattice constant (2.467 Å), vacuum (16 Å) and force threshold (0.0257 eV/Å).
+- SiC3 relaxation with these settings running on a local PC; all five structures ready for the cluster.

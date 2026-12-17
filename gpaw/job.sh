@@ -1,5 +1,5 @@
 #!/bin/bash
-# One GPAW job on one CPU node of Juan Pablo's cluster (partition "normal": 24 cores, 128 GB).
+# One GPAW job on one CPU node of the cluster (partition "normal": 24 cores, 128 GB).
 #
 # Submit from inside this folder:
 #   sbatch --job-name=relax_SiC3   job.sh relax.py SiC3
@@ -20,7 +20,7 @@ cd "$SLURM_SUBMIT_DIR"
 
 # ---- environment: made once by setup_env.sh (run it on the login node first) ----
 # Uses the conda env "gpaw" if it exists; otherwise whatever is already on the PATH
-# (e.g. a cluster module: add "module load gpaw" here if Juan Pablo has one).
+# (e.g. a cluster module: add "module load gpaw" here if the cluster has one).
 if [[ -f "$HOME/miniforge3/etc/profile.d/conda.sh" ]]; then
     source "$HOME/miniforge3/etc/profile.d/conda.sh"
 elif command -v conda >/dev/null 2>&1; then

@@ -22,7 +22,7 @@ import settings as s  # noqa: E402
 import helpers as h  # noqa: E402
 
 REFERENCES = {   # numbers to compare SiC3 with
-    'MACE-MP-0 (Daniel)': {'dSiC_3D_A': 1.805, 'dSiC_projected_A': 1.581, 'Si_height_A': 1.54},
+    'MACE-MP-0': {'dSiC_3D_A': 1.805, 'dSiC_projected_A': 1.581, 'Si_height_A': 1.54},
     'STEM strict SiC3 median': {'dSiC_projected_A': 1.593},
 }
 
@@ -40,7 +40,7 @@ def relax(name):
     traj = s.TRAJ_DIR / f'relax_{name}_ecut{s.ECUT}.traj'
     if traj.exists() and traj.stat().st_size > 0:
         atoms = read(traj, index=-1)
-        start = h.build_structure(name)          # keep the initial magnetic moments
+        start = h.build_structure(name)
         atoms.set_initial_magnetic_moments(start.get_initial_magnetic_moments())
         parprint(f'{name}: continuing from {traj}')
     else:
