@@ -2,7 +2,7 @@
 
 **ML for Microscopy Hackathon 3 · Challenge 2.2 (Graphene Force-Field Discovery) · Team ATLAS**
 
-> Draft README. Sections marked **TODO** are still being filled in during the hackathon.
+> **Video:** *(YouTube link, added at submission)* · **Write-up:** *(link, added at submission)*
 
 ## The question in one paragraph
 
