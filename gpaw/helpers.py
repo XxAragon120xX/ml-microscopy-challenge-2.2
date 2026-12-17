@@ -118,7 +118,7 @@ def si_index(atoms):
 def geometry(atoms, n_neighbours=None):
     """
     For the first Si: its C neighbours, 3-D Si-C bonds, Si-C seen from above (projected, as in STEM),
-    Si height above the graphene plane. Same measures as Daniel's run_mace.py.
+    Si height above the graphene plane. Same measures as the MACE validation script (run_mace.py).
     """
     si = si_index(atoms)
     if not si:

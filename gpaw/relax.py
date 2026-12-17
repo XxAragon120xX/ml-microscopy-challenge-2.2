@@ -22,7 +22,7 @@ import settings as s  # noqa: E402
 import helpers as h  # noqa: E402
 
 REFERENCES = {   # numbers to compare SiC3 with
-    'MACE-MP-0 (Daniel)': {'dSiC_3D_A': 1.805, 'dSiC_projected_A': 1.581, 'Si_height_A': 1.54},
+    'MACE-MP-0': {'dSiC_3D_A': 1.805, 'dSiC_projected_A': 1.581, 'Si_height_A': 1.54},
     'STEM strict SiC3 median': {'dSiC_projected_A': 1.593},
 }
 
