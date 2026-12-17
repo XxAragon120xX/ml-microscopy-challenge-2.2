@@ -12,15 +12,15 @@ The STEM coordinates are 2-D, noisy and beam-damaged, so they are not used as DF
 sites exist (Elena's census) and they are the **test**: the model must reproduce the measured projected Si–C
 distance (strict SiC3 median 1.593 Å, Daniel's loader) and the C–C distance (1.42 Å).
 
-## The five structures (5×5 graphene supercell, 16 Å vacuum)
+## The five structures (4×4 graphene supercell, 16 Å vacuum)
 
 | Name | What it is | Atoms |
 |---|---|---|
-| `pristine` | perfect graphene, reference | 50 C |
-| `SiC3` | one C replaced by Si (3 C neighbours); Si buckles out of the sheet | 49 C + Si |
-| `SiC4` | Si in a divacancy (two C removed, 4 C neighbours); the vacancy case | 48 C + Si |
-| `Si_pair` | two neighbouring C replaced by Si (Si–Si dimer in the lattice) | 48 C + 2 Si |
-| `Si_adatom` | extra Si on top of a C–C bond (bridge site), spin-polarised | 50 C + Si |
+| `pristine` | perfect graphene, reference | 32 C |
+| `SiC3` | one C replaced by Si (3 C neighbours); Si buckles out of the sheet | 31 C + Si |
+| `SiC4` | Si in a divacancy (two C removed, 4 C neighbours); the vacancy case | 30 C + Si |
+| `Si_pair` | two neighbouring C replaced by Si (Si–Si dimer in the lattice) | 30 C + 2 Si |
+| `Si_adatom` | extra Si on top of a C–C bond (bridge site), spin-polarised | 32 C + Si |
 
 ## Files
 
