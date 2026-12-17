@@ -36,7 +36,7 @@ The movie agrees with DFT to within 0.005 Å. It fixes the equilibrium geometry 
 - frames 1–6 whole, frames 7–32 by patch, frames 33–50 excluded (too much damage)
 - the hexagon check needs three closed 6-rings at the atom and its neighbours
 - removes 252 of 970 heavy-atom sightings that overlap a C closer than 1.30 Å
-- census of the heavy-atom sightings: edges of holes 30 %, SiC₃ 27 %, pairs 26 %, SiC₄ 9 %, clusters 6 %. Only a minority are the clean site that a single pair potential can describe.
+- census of the heavy-atom sightings: edges of holes 30 %, SiC₃ 27 %, pairs 26 %, SiC₄ 9 %, clusters 6 %, other 1 % (n = 970). Only a minority are the clean site that a single pair potential can describe.
 
 C–C after QC: 1.422 Å (σ = 0.069 Å, n = 16 530).
 
@@ -112,7 +112,6 @@ Dependencies: `pip install -r requirements.txt` (GPAW, NequIP and QE are optiona
 | Daniel Aragon Giraldo | Loader and QC, MACE-MP-0 and Quantum ESPRESSO references, vibration scan, literature extraction, repository |
 | Juan Pablo Gonzalez Rojas | Ran the GPAW production calculations, NequIP potential |
 | Hanan Absike | Validation: model versus experiment, anchor sites, literature notes |
-| Ehtesham Anwar | Support for DFT and ML |
 
 ## References
 
