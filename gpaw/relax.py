@@ -40,7 +40,7 @@ def relax(name):
     traj = s.TRAJ_DIR / f'relax_{name}_ecut{s.ECUT}.traj'
     if traj.exists() and traj.stat().st_size > 0:
         atoms = read(traj, index=-1)
-        start = h.build_structure(name)          # keep the initial magnetic moments
+        start = h.build_structure(name)
         atoms.set_initial_magnetic_moments(start.get_initial_magnetic_moments())
         parprint(f'{name}: continuing from {traj}')
     else:
