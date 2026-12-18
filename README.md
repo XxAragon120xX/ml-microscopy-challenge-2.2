@@ -8,11 +8,11 @@
 > |---|---|
 > | **Write-up (2 pages)** | [Google Doc](https://docs.google.com/document/d/1SjthY2TN0YeC6UDwawRflvVUOjAkZr25Yi5x0cEs0Hk/edit) · [PDF](https://drive.google.com/file/d/1QOi7pYvaTvaLnLfY4sLIV3kIQuWoYr8h/view) |
 > | S1 Extended write-up | [Google Doc](https://docs.google.com/document/d/1WLRUpxjjZOVmTU9b9YVwl0nRo2dJhg9DXebgDEpLYzY/edit) |
-> | S8 Model vs experiment, final figure | [`docs/validation_hanan/`](docs/validation_hanan/) |
-> | S9 How we used Valency | [Google Doc](https://docs.google.com/document/d/1OAHC3YdSFAumngTkciQtrJMgXW_e4pnoCOJpJ7Y_mQA/edit) · [PDF](https://drive.google.com/file/d/1xK6_JQ-15Q0vUMFzXkJyXnkKnIShO1ql/view) |
-> | S10 How we used Claude | [PDF](https://drive.google.com/file/d/1pzl5xtz3xXZp7MK7e0FPPKVujc8BjSKS/view) · [Google Doc](https://docs.google.com/document/d/1ufYWazFsKJt-M-gSy8N4rJKxS_I4DAktheXLeevNcKc/edit) |
-> | S11 Literature by topic | [Google Doc](https://docs.google.com/document/d/17-bWdJkhTpTcy-AnPsfV-ag1FGkWQAIlajLHVsDxO5I/edit) · [PDF](https://drive.google.com/file/d/1VPjkN4Av3AYyj9GZfN8uJUeOlfgOLT3b/view) |
-> | S12 NequIP models, training data and configs (Juan Pablo González Rojas) | [Drive folder](https://drive.google.com/drive/folders/1O7bqKfva5qjeKXCRIYw0lgE6MGBH0QMk) |
+> | S2 Model vs experiment, final figure | [`docs/validation_hanan/`](docs/validation_hanan/) |
+> | S3 How we used Valency | [Google Doc](https://docs.google.com/document/d/1OAHC3YdSFAumngTkciQtrJMgXW_e4pnoCOJpJ7Y_mQA/edit) · [PDF](https://drive.google.com/file/d/1xK6_JQ-15Q0vUMFzXkJyXnkKnIShO1ql/view) |
+> | S4 How we used Claude | [PDF](https://drive.google.com/file/d/1pzl5xtz3xXZp7MK7e0FPPKVujc8BjSKS/view) · [Google Doc](https://docs.google.com/document/d/1ufYWazFsKJt-M-gSy8N4rJKxS_I4DAktheXLeevNcKc/edit) |
+> | S5 Literature by topic | [Google Doc](https://docs.google.com/document/d/17-bWdJkhTpTcy-AnPsfV-ag1FGkWQAIlajLHVsDxO5I/edit) · [PDF](https://drive.google.com/file/d/1VPjkN4Av3AYyj9GZfN8uJUeOlfgOLT3b/view) |
+> | S6 NequIP models, training data and configs (Juan Pablo González Rojas) | [Drive folder](https://drive.google.com/drive/folders/1O7bqKfva5qjeKXCRIYw0lgE6MGBH0QMk) |
 
 ## The question in one paragraph
 
