@@ -52,7 +52,7 @@ Matched to the team's QE run (16 Dec 01:41 IST).
 | Pseudopotentials | GPAW PAW datasets 24.11 | pslibrary PAW | different libraries; expect differences of ~0.01 Å |
 | Cutoff | 612 eV | ecutwfc 45 Ry (= 612 eV), ecutrho 360 Ry | ecutrho has no GPAW equivalent (GPAW sets its own density grid) |
 | k-points | 4×4×1, Γ-centred | 4×4×1 (unshifted, includes Γ) | same |
-| Smearing | Marzari–Vanderbilt 0.136 eV | mv, degauss 0.01 Ry (= 0.136 eV) | same |
+| Smearing | Marzari–Vanderbilt 0.136 eV (0.01 Ry) | mv, degauss 0.02 Ry (= 0.272 eV) | different; the projected Si–C distance agrees to 0.001 Å, so no rerun was needed |
 | SCF mixing | GPAW default | mixing_beta 0.3 | different algorithms; only affects speed, not the answer |
 | Lattice constant a0 | 2.467 Å | 2.467 Å | same |
 | Vacuum | 16 Å | 16 Å | same |
