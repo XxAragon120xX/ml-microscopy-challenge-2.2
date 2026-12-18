@@ -34,7 +34,7 @@ Source log: Literature_Extraction/20261215_Daniel_Valency_SiC3_search_log_v1.md 
 - Si bonded to **graphene edges** shows **elongated Si–C bonds** and **reduced out-of-plane distortion** compared with bulk substitutional Si.
 - At armchair edges, Si stabilizes **pentagon** configurations; at zigzag edges, tetragonal/zigzag structures.
 - Extended linear arrays of Si at edges are energetically favorable due to inter-Si interactions (relevant to our 26% pair / 6% cluster sightings).
-- Edge Si–C bonds are **much longer than bulk SiC₃ projected** (~1.59–1.63 Å) — this is why our movie's edge sites (median ~1.71 Å) and pairs (median ~2.15 Å) do not follow the isolated SiC₃ curve.
+- Edge Si–C bonds are **much longer than bulk SiC₃ projected** (~1.59–1.63 Å) — this is why our frames' edge sites (median ~1.71 Å) and pairs (median ~2.15 Å) do not follow the isolated SiC₃ curve.
 
 ### Measured and DFT numbers (with figure/table references)
 
@@ -69,16 +69,16 @@ Source log: Literature_Extraction/20261215_Daniel_Valency_SiC3_search_log_v1.md 
 - Hexagon configuration: rare (~5%)
 
 ### Why this matters for our Model vs Experiment table
-- Our movie has **30% edge sites** and **26% pairs**, and only ~20% isolated SiC₃.
+- Our frames have **30% edge sites** and **26% pairs**, and only ~20% isolated SiC₃.
 - Chen 2016 shows edge-bonded Si has **elongated Si–C bonds (1.8–1.94 Å)** and **reduced out-of-plane distortion** compared with bulk substitutional Si.
 - Near-edge substitutional Si has a height of **1.20 Å** (vs ~0.5 Å for SiC₃ from Zhou, ~0.67–0.73 Å in our DFT/Morse model).
-- This explains why our movie's edge-site median (~1.71 Å) and pair distance (~2.15 Å) deviate from the isolated SiC₃ curve (~1.59–1.63 Å projected): they are different chemical environments, not failures of the Si–C pair potential.
+- This explains why our frames' edge-site median (~1.71 Å) and pair distance (~2.15 Å) deviate from the isolated SiC₃ curve (~1.59–1.63 Å projected): they are different chemical environments, not failures of the Si–C pair potential.
 
 ---
 
 ## 3. Comparison with our ATLAS numbers
 
-| Quantity | Zhou 2012 | Chen 2016 | Our DFT/MACE | Our STEM (movie) |
+| Quantity | Zhou 2012 | Chen 2016 | Our DFT/MACE | Our STEM frames |
 |---|---|---|---|---|
 | SiC₃ out-of-plane height | ~0.5 Å (DFT, Fig. 3a) | — | 0.73 Å (QE), 0.87 Å (MACE), 0.755 Å (GPAW) | 0.67 Å (Morse model, Report 3) |
 | SiC₄ out-of-plane height | practically 0 Å (planar) | — | ~0 (planar) | — |

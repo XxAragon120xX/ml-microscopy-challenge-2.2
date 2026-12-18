@@ -10,11 +10,11 @@ We used Valency (MCP connector) to identify relevant papers beyond the initial s
 - Outputs: `20261216_Hanan_Valency_Zhou_Chen_notes_v1.md`, `20261216_Hanan_Literature_Summary_v1.csv`, and extraction notebook.
 
 ## 2. Beam damage and why early frames matter  
-Analysis of the 50-frame STEM movie (Report 2 / QC):  
+Analysis of the 50 STEM frames (Report 2 / QC):  
 - Intact graphene hexagons drop from 89% (frame 1) to 39% (frame 50), ~0.2% atoms lost per frame, consistent with published 100 kV beam damage rates.  
-- Motion in the movie is not thermal (if interpreted as thermal, it would imply ~4,000–6,000 K); it is beam-induced motion/damage.  
+- Motion in the frames is not thermal (if interpreted as thermal, it would imply ~4,000–6,000 K); it is beam-induced motion/damage.  
 - Consequence: the sample changes while measured. Only frames 1–6 (whole) and QC-marked patches up to frame 32 are reliable; heavy atoms are used only as stable anchors (≥3 consecutive frames, 36 total; 28 starting in frames 1–32).  
-- This QC-first step is essential before any force-law fit: fitting the raw movie would learn beam damage instead of equilibrium physics.
+- This QC-first step is essential before any force-law fit: fitting the raw coordinates would learn beam damage instead of equilibrium physics.
 
 ## 3. Takeaway  
-Valency accelerated literature retrieval and cross-checking of DFT/TEM reference values; the beam-damage literature/QC explains why the movie constrains equilibrium geometry only, while depth and stiffness require DFT/EELS/phonons.
+Valency accelerated literature retrieval and cross-checking of DFT/TEM reference values; the beam-damage literature/QC explains why the frames constrain equilibrium geometry only, while depth and stiffness require DFT/EELS/phonons.

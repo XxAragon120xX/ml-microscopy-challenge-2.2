@@ -6,7 +6,7 @@ Converged Quantum ESPRESSO reference used to cross-check GPAW (Ameyo) and MACE-M
 
 | File | What it is |
 |---|---|
-| `SiG2.in` / `SiG2.out` | Relaxation of SiC3 (Elena, Report 4). Converged: 10 BFGS steps, final energy −581.6943347376 Ry, `JOB DONE`. |
+| `SiG2.in` / `SiG2.out` | Relaxation of SiC3 (Elena). Converged: 10 BFGS steps, final energy −581.6943347376 Ry, `JOB DONE`. |
 | `final.xyz` | Relaxed geometry from `SiG2.out` (same as `DFT_Si_graphene_relaxed_PBE_4x4.xyz` in Drive). |
 | `scan_p0.00.in` | Undisplaced point of the in-plane Si vibration scan (Daniel). SCF on Elena's relaxed geometry, same settings. |
 | `QE_SiC_scan.csv` | Vibration scan: Si moved toward one C neighbour, lattice frozen. all 7 points (−0.24 to +0.24 Å; positive = toward the C). |
@@ -22,7 +22,7 @@ Converged Quantum ESPRESSO reference used to cross-check GPAW (Ameyo) and MACE-M
 
 ## Results
 
-| | QE (this folder) | GPAW (Ameyo, MV 0.01 Ry) | MACE-MP-0 | STEM movie |
+| | QE (this folder) | GPAW (Ameyo, MV 0.01 Ry) | MACE-MP-0 | STEM frames |
 |---|---|---|---|---|
 | Si–C 3D | 1.758 Å | 1.766 Å | 1.805 Å | — |
 | Si height over its 3 C (Δz) | 0.73 Å | 0.755 Å | 0.87 Å | — |

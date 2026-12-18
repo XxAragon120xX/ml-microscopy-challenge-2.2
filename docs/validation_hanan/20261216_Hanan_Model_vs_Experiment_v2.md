@@ -3,7 +3,7 @@ Author: Hanan Absike (Validation lead)
 Date: 2026-12-17 (updated from 2026-12-16)
 
 ## 1. Goal  
-Validate the **equilibrium projected geometry** of the isolated Si–C₃ site using three independent sources: our QC-filtered STEM movie, the converged QE/PBE reference, and the GPAW cross-check. The movie/STEM constrains projected equilibrium distances only; depth and stiffness require DFT/EELS/phonon/stretch-scan data and are reported separately.
+Validate the **equilibrium projected geometry** of the isolated Si–C₃ site using three independent sources: our QC-filtered STEM frames, the converged QE/PBE reference, and the GPAW cross-check. The STEM frames constrain projected equilibrium distances only; depth and stiffness require DFT/EELS/phonon/stretch-scan data and are reported separately.
 
 Scope agreed with the team: isolated Si–C₃ sites far from holes; no edge modeling. SiC₄, edge sites and Si–Si pairs are reported as departures, not as failures of the Si–C pair curve.
 
@@ -22,18 +22,18 @@ where Δz_neighbour is the vertical difference between Si and its three bonded C
 | **STEM strict SiC₃ (Daniel, frames 1–32)** | **1.593** (95% CI 1.569–1.617; 71 atoms / 103 sightings; σ=0.088 Å) | — | — | 1.422 | ✅ Experiment, QC-filtered; ±0.024 Å |  
 | **STEM 3-C anchors (Hanan, qc_flags)** | **1.632 mean / 1.618 median** (21 sightings / 16 distinct sites) | — | — | 1.418 | ✅ Experiment, anchors; duplicates merged; 95% CI 1.60–1.67 Å |  
 | **STEM anchors clean >5 Å from defects** | **1.598** (n=5; σ=0.079; 95% CI 1.50–1.70, ±0.098 t-dist; bootstrap 1.54–1.66) | — | — | — | ✅ Clean subset (wide CI) |  
-| **QE PBE 4×4 (converged SiC₃ reference, Report 4)** | **1.598** | **1.758** | **0.73** | — | ✅ DFT reference |  
+| **QE PBE 4×4 (converged SiC₃ reference, src/validation/qe)** | **1.598** | **1.758** | **0.73** | — | ✅ DFT reference |  
 | **GPAW PBE 4×4 (Ameyo/Juan Pablo)** | **1.597** | **1.766** | **0.755** | — | ✅ DFT cross-check |  
 | **MACE-MP-0 (Daniel)** | 1.581 | 1.805 | 0.87 (height above far plane 1.54) | ~1.42 | ✅ ML potential |  
 | **NequIP seeds 234 / 345 (Juan Pablo)** | **1.597 / 1.597** | **1.767 / 1.765** | **0.756 / 0.753** | ~1.42 | ✅ MLIP; tested on unseen QE (seed 123 detached out-of-plane, Δz=2.565 Å) |  
 | **GPAW relaxed stretch + D-free Morse (Ameyo/Juan Pablo)** | **1.597** (`sqrt(1.7664² − 0.755²) = 1.5969`) | **1.7664** | **0.755** | 1.42 | ✅ DFT stretch fit: k=24.2 eV/Å² (relaxed; frozen 32.7), D≈5.3 eV (extrapolated; frozen 8.3), a=1.515 Å⁻¹, rms 0.30 meV |  
 | **Morse (Report 3, old D=2.5 eV, illustrative)** | 1.590 using Δz=0.755; 1.627 if using far-plane 0.67 (not used) | 1.76 | 0.755 neighbour / 0.67 far plane | 1.42 | ⚠️ Superseded for curve shape by GPAW stretch D-free fit; kept only as historical/illustrative |
 
-**Main conclusion:** the projected Si–C equilibrium distance at the isolated Si–C₃ site converges to **1.59–1.63 Å** across independent methods (QC-filtered STEM, QE, GPAW, NequIP, GPAW stretch fit). The movie does **not** validate the depth D or stiffness k.
+**Main conclusion:** the projected Si–C equilibrium distance at the isolated Si–C₃ site converges to **1.59–1.63 Å** across independent methods (QC-filtered STEM, QE, GPAW, NequIP, GPAW stretch fit). The STEM frames do **not** validate the depth D or stiffness k.
 
 ---
 
-## 3. Stiffness / phonon / stretch — reported separately (not from the movie)
+## 3. Stiffness / phonon / stretch — reported separately (not from the STEM frames)
 
 | Observable | Frequency / fit | Effective k (eV/Å²) | Note |  
 |---|---|---|---|  
@@ -73,13 +73,13 @@ where Δz_neighbour is the vertical difference between Si and its three bonded C
 - **STEM clean >5 Å:** mean 1.598 Å (n=5; σ=0.079 Å; 95% CI 1.50–1.70 Å, ±0.098 t-dist; bootstrap 1.54–1.66 Å). Wide CI; consistent with DFT but not a precise measurement.  
 - **Anchor duplicates:** 21 anchor sightings correspond to 16 distinct sites (e.g. 3/9/14, 4/13/17, 5/26 are the same atom). Only 5 are >5 Å from holes and contamination (mean 1.598 Å). Overall anchors: 1.632 Å, 95% CI 1.60–1.67 Å.  
 - **Δz definition matters:** the projection must use Δz_neighbour (Si relative to its 3 bonded C neighbours), not the Si height above the far plane. QE/GPAW give Δz_neighbour ≈ 0.73–0.755 Å. Report 3's 0.67 Å is a far-plane/literature value and gives a different projected length if misused.  
-- **Depth D and stiffness k are not validated by the movie.** For the GPAW relaxed stretch fit: r0=1.7664 Å, k=24.2 eV/Å², D≈5.3 eV (extrapolated; range ~5–8 eV vs 7–8 eV Si removal), a=1.515 Å⁻¹, rms 0.30 meV. Frozen ref: k=32.7 eV/Å², D≈8.3 eV. The old illustrative Morse D=2.5 eV / k=14.5 eV/Å² is superseded.  
+- **Depth D and stiffness k are not validated by the STEM frames.** For the GPAW relaxed stretch fit: r0=1.7664 Å, k=24.2 eV/Å², D≈5.3 eV (extrapolated; range ~5–8 eV vs 7–8 eV Si removal), a=1.515 Å⁻¹, rms 0.30 meV. Frozen ref: k=32.7 eV/Å², D≈8.3 eV. The old illustrative Morse D=2.5 eV / k=14.5 eV/Å² is superseded.  
 - **NequIP ensemble:** seeds 234 and 345 match QE geometry/stiffness (1.597 Å projected, Δz 0.753–0.756 Å, k ~39 eV/Å²), while seed 123 detached out-of-plane (Δz=2.565 Å) during relaxation; this shows why a 3-seed ensemble and the new stretch/out-of-plane training data (Ameyo/Juan Pablo) are needed.  
 - **SiC₄, edge sites, and pairs are departures**, not failures of the curve: different local chemistry (see Chen 2016, Nieman 2017).  
-- **Beam damage:** the movie is a movie of destruction (intact graphene hexagons drop from 89% in frame 1 to 39% in frame 50). Only early frames and QC-filtered sites carry reliable equilibrium information; motion is not thermal.  
-- **QE reference:** the converged SiC₃ reference is Elena's Report 4 run. Daniel's earlier `SiG_r2` run was cancelled and must not be cited as the final QE reference.  
+- **Beam damage:** the frame series records the lattice being destroyed (intact graphene hexagons drop from 89% in frame 1 to 39% in frame 50). Only early frames and QC-filtered sites carry reliable equilibrium information; motion is not thermal.  
+- **QE reference:** the converged SiC₃ reference is QE run in src/validation/qe (SiG2). Daniel's earlier `SiG_r2` run was cancelled and must not be cited as the final QE reference.  
 - **Computational settings used for comparison:** PBE, 4×4 cell (31 C + 1 Si), a=2.467 Å, cell height 16 Å, 612 eV (45 Ry), 4×4×1 k-points, Marzari–Vanderbilt smearing 0.02 Ry (0.27 eV for QE; 0.01 Ry for GPAW), force threshold 10⁻³ Ry/bohr (0.0257 eV/Å); geometry agrees to 0.001 Å between QE and GPAW.  
-- **Phonons / stretch:** GPAW local phonon (Si + 12 C) = 52.4 meV (matches Hage 2020, 52 meV; close to EELS 55 meV). QE frozen-lattice = 75.5 meV (upper bound). GPAW stretch relaxed k=24.2 eV/Å² (frozen 32.7); in-plane k≈38 eV/Å² (GPAW/QE). Stiffness is not from the movie.
+- **Phonons / stretch:** GPAW local phonon (Si + 12 C) = 52.4 meV (matches Hage 2020, 52 meV; close to EELS 55 meV). QE frozen-lattice = 75.5 meV (upper bound). GPAW stretch relaxed k=24.2 eV/Å² (frozen 32.7); in-plane k≈38 eV/Å² (GPAW/QE). Stiffness is not from the STEM frames.
 
 ---
 

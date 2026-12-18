@@ -42,7 +42,7 @@ for flat Si. The image is consistent with the buckled site; it does not identify
 - `data_nn.py` is the first, unfiltered analysis: it mixes all heavy-atom sites (median 1.60 Å). Use
   `src/frametoforce/` for anything quantitative.
 - The "stiffness" numbers come from moving one atom with the lattice relaxed; they are model curvatures, not
-  measured ones. Do not compare them with spreads in the movie (Report 2: the spread is localization error and beam
+  measured ones. Do not compare them with spreads in the frames (Report 2: the spread is localization error and beam
   damage).
 - Empirical and ML potentials can overestimate the buckling; the 1.54 Å height must be checked against QE before it
   is quoted.
