@@ -2,7 +2,7 @@
 
 **ML for Microscopy Hackathon 3 · Challenge 2.2 (Graphene Force-Field Discovery) · Team ATLAS**
 
-> **Video:** *(YouTube link, added at submission)* · channel [youtube.com/@ATLASMLforMicroscopy](https://www.youtube.com/@ATLASMLforMicroscopy)
+> **Video (2:53):** [youtu.be/z10T6Nuj9ec](https://youtu.be/z10T6Nuj9ec) · channel [youtube.com/@ATLASMLforMicroscopy](https://www.youtube.com/@ATLASMLforMicroscopy)
 >
 > | Document | Links |
 > |---|---|
