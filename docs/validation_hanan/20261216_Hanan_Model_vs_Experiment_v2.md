@@ -50,7 +50,7 @@ where Δz_neighbour is the vertical difference between Si and its three bonded C
 - `r0,3D = 1.7664 Å`  
 - `k = 24.2 eV/Å²` (relaxed; frozen 32.7 eV/Å²)  
 - `a = 1.515 Å⁻¹`, `rms = 0.30 meV`  
-- `D ≈ 5.3 eV` (extrapolated; scan reaches ~1 eV, so quote D only as a range consistent with the 7–8 eV Si removal energy; frozen fit gives ~8.3 eV).
+- `D ≈ 5.3 eV` (extrapolated; scan reaches ~1 eV, so quote D only as a range, 5–8 eV; frozen fit gives ~8.3 eV).
 
 **Phonon note:** 75.5 meV is the **QE-only** frozen-lattice 7-point fit (upper bound; earlier 75.6 meV superseded). GPAW local phonon (Si + 12 C) = **52.4 meV** (matches Hage 2020, 52 meV; close to EELS 55 meV). In-plane GPAW/QE stiffness (~38 eV/Å²) is separate from the Si–C bond-stretch curvature (24.2 eV/Å² relaxed) and should be labeled separately.
 
@@ -73,7 +73,7 @@ where Δz_neighbour is the vertical difference between Si and its three bonded C
 - **STEM clean >5 Å:** mean 1.598 Å (n=5; σ=0.079 Å; 95% CI 1.50–1.70 Å, ±0.098 t-dist; bootstrap 1.54–1.66 Å). Wide CI; consistent with DFT but not a precise measurement.  
 - **Anchor duplicates:** 21 anchor sightings correspond to 16 distinct sites (e.g. 3/9/14, 4/13/17, 5/26 are the same atom). Only 5 are >5 Å from holes and contamination (mean 1.598 Å). Overall anchors: 1.632 Å, 95% CI 1.60–1.67 Å.  
 - **Δz definition matters:** the projection must use Δz_neighbour (Si relative to its 3 bonded C neighbours), not the Si height above the far plane. QE/GPAW give Δz_neighbour ≈ 0.73–0.755 Å. Report 3's 0.67 Å is a far-plane/literature value and gives a different projected length if misused.  
-- **Depth D and stiffness k are not validated by the STEM frames.** For the GPAW relaxed stretch fit: r0=1.7664 Å, k=24.2 eV/Å², D≈5.3 eV (extrapolated; range ~5–8 eV vs 7–8 eV Si removal), a=1.515 Å⁻¹, rms 0.30 meV. Frozen ref: k=32.7 eV/Å², D≈8.3 eV. The old illustrative Morse D=2.5 eV / k=14.5 eV/Å² is superseded.  
+- **Depth D and stiffness k are not validated by the STEM frames.** For the GPAW relaxed stretch fit: r0=1.7664 Å, k=24.2 eV/Å², D≈5.3 eV (extrapolated; range ~5–8 eV), a=1.515 Å⁻¹, rms 0.30 meV. Frozen ref: k=32.7 eV/Å², D≈8.3 eV. The old illustrative Morse D=2.5 eV / k=14.5 eV/Å² is superseded.  
 - **NequIP ensemble:** seeds 234 and 345 match QE geometry/stiffness (1.597 Å projected, Δz 0.753–0.756 Å, k ~39 eV/Å²), while seed 123 detached out-of-plane (Δz=2.565 Å) during relaxation; this shows why a 3-seed ensemble and the new stretch/out-of-plane training data (Ameyo/Juan Pablo) are needed.  
 - **SiC₄, edge sites, and pairs are departures**, not failures of the curve: different local chemistry (see Chen 2016, Nieman 2017).  
 - **Beam damage:** the frame series records the lattice being destroyed (intact graphene hexagons drop from 89% in frame 1 to 39% in frame 50). Only early frames and QC-filtered sites carry reliable equilibrium information; motion is not thermal.  

@@ -8,7 +8,7 @@
 | `20261217_Hanan_SiC3_Morse_Validation_v4.ipynb` | Notebook that makes the figure and the CSVs. |
 | `20261217_Hanan_Valency_and_Beam_Damage_Literature_Note_v1.md` | How the Valency literature search was used, and why beam damage limits the frames to equilibrium geometry. |
 | `20261216_Hanan_Valency_Zhou_Chen_notes_v1.md` | Notes on Zhou 2012 (PRL) and Chen 2016 (ACS Nano), found with the Valency MCP literature search, with the figure or page for each number. |
-| `20261216_Hanan_Literature_Summary_v1.csv` | Papers with relevance ≥ 2 from the Claude Batch API extraction (`notebooks/literature_batch_extraction.ipynb`). Rows marked "internal team report" are our own notes, not external sources. |
+| `20261216_Hanan_Literature_Summary_v1.csv` | Papers with relevance ≥ 2 from the Claude Batch API extraction (`notebooks/literature_batch_extraction.ipynb`). |
 | `20261216_Hanan_Literature_extraction_notebook_v1.ipynb` | Notebook that builds the CSV from the raw extraction JSON. |
 
 The earlier Morse curve from Report 3 (D = 2.5 eV, k = 14.5 eV/Å²) was illustrative and is superseded by the D-free fit to the GPAW stretch scan.

@@ -69,7 +69,7 @@ Source log: Literature_Extraction/20261215_Daniel_Valency_SiC3_search_log_v1.md 
 - Hexagon configuration: rare (~5%)
 
 ### Why this matters for our Model vs Experiment table
-- Our frames have **30% edge sites** and **26% pairs**, and only ~20% isolated SiC₃.
+- Our frames have **30% edge sites** and **26% pairs**, and only 27 % SiC₃.
 - Chen 2016 shows edge-bonded Si has **elongated Si–C bonds (1.8–1.94 Å)** and **reduced out-of-plane distortion** compared with bulk substitutional Si.
 - Near-edge substitutional Si has a height of **1.20 Å** (vs ~0.5 Å for SiC₃ from Zhou, ~0.67–0.73 Å in our DFT/Morse model).
 - This explains why our frames' edge-site median (~1.71 Å) and pair distance (~2.15 Å) deviate from the isolated SiC₃ curve (~1.59–1.63 Å projected): they are different chemical environments, not failures of the Si–C pair potential.
